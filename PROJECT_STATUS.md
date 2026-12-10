@@ -1,0 +1,42 @@
+# 项目状态与本地审计 · 2026-12-09
+
+## 当前研究范围
+
+- Part A 保留 FQL vs. IFQL 受控 critic robustness 比较、覆盖与排序损失分解、α 与 N 敏感性。
+- Part B 的核心贡献是 **Hybrid FQL** 与 **Conservative Hybrid FQL**。两者使用官方 Original FQL 的同一个一步 actor 生成候选，分别用双 critic 的 mean Q 和 min Q 选优。改变 K 只影响推理。
+- 多步实验仅使用 `cube-single-play-singletask-task5-v0`。Q-Normalization 暂缓，官方开关关闭。不开展多步 critic perturbation 实验。Scene 和 AntMaze 留作候选筛选背景。
+- Seed 0 已完成 1M 训练、两种策略各六组 100 episodes、配对 bootstrap 和延迟测量。Seed 1 尚待训练。当前 trainer 硬编码 `SEED=0`，启动 Seed 1 前需显式支持 `--seed`，维持恢复清单校验并用新 run ID。换 run ID 本身仍运行 Seed 0。
+
+## 证据与剩余工作
+
+| 状态 | 结论或事项 |
+| --- | --- |
+| 已验证 · 受控实验 | 局部高估在较强扰动时造成 IFQL 排序损失陡增。FQL/IFQL 的绝对回报和相对各自基线的降幅可给出不同排序。α 与 N 的完整网格已完成。 |
+| 已验证 · 实现 | K=1 直接调用官方策略，两次正式评估的 100 个 K=1 回报与成功标记一致。所有对照复用最终 checkpoint。 |
+| 初步证据 · Seed 0 | Mean-Q K=2 提高回报点估计，区间含零。Min-Q K=2 相对 Original 的逐点回报区间高于零。较大 K 降低成功率；min Q 相比同 K mean Q 的点估计回升，但直接对照区间含零。 |
+| 待验证 · P0 | 完成 Final Report 初稿，区分单步 20 个独立训练种子与多步 100 个评估 episode 的不确定性。 |
+| 待验证 · P0 | 获授权后训练 Seed 1，用相同配置和评估协议检查关键对照的方向是否重复。Seed 1 策略评估沿用固定 checkpoint，不将两次训练的 episodes 合并为独立训练种子。 |
+| 已移出范围 | Q-Normalization、多任务扩展、真实环境 critic perturbation。原解析实验的 learned critic 扩展未执行。 |
+
+## 项目审计与归档
+
+下表描述原实验工作区的本地审计。团队仓库的交接版另收录正式证据，入口见 [README](README.md#final-report-交接)。正式产物以运行配置、原始记录、checkpoint 和汇总为依据。没有移动、删除或覆盖实验产物。
+
+| 分类 | 路径及保留依据 |
+| --- | --- |
+| 受控正式 | `outputs/{results,figures,checkpoints}/{formal,supplement,sensitivity}/`。formal 与 supplement 各 20 个 seeds、260 与 280 个条件 NPZ；sensitivity 有 20 个 seeds、120 份新增 actor NPZ、720 行结果和 114 条区间。分别保留已发布汇总、原始输入、预测及权重。 |
+| 多步正式 | `outputs/results/fql_cube_task5_seed0_1m/` 的配置、启动记录、训练/评估日志和完成状态，以及匹配 checkpoint 目录内 11 份权重（第 1 步加每 100k）。两组 600 行正式评估分别在 `hybrid_fql_cube_task5_seed0_1m` 与 `conservative_hybrid_fql_cube_task5_seed0_1m`。派生统计在 `*_bootstrap` 与 `*_comparison`，图按同 run ID 存在 `outputs/figures/`。 |
+| 正式依赖 | `outputs/benchmark_data/` 的训练与验证 NPZ 哈希匹配正式配置。 `outputs/upstream/fql/` 是固定提交 `e8cd16eb490332924dfa2492097219f181765933` 的干净 checkout。评估清单中的 checkpoint 哈希均匹配本地最终权重。 |
+| Pilot 与回归材料 | `pilot`（3 seeds、39 条件）、`smoke`、`sensitivity_check`、`outputs/repro_check/`、`outputs/resume_check/`。多步验证包括 `fql_cube_cpu_smoke_verified`、`fql_original_{resume,continuous}_check` 和 `hybrid_fql_smoke`。短跑的第 301 步 checkpoint 仍供功能测试。 |
+| 未完成的旧试跑 | `outputs/results/fql_cube_cpu_smoke/` 为空，对应 checkpoint 目录留有第 301 步文件。旧评估汇总读取错误键名，正式短跑证据使用 `fql_cube_cpu_smoke_verified`。 |
+| 历史与兼容入口 | `output/step1/` 保存早期数据与图，`output/pdf/` 保存实施讲义。`environment.py` 与 `run_step1.py` 是仍可用的兼容入口。两份 `outputs/*training_source.tar.gz` 是旧源码快照。 `midterm/`、早期 Proposal、实施计划和排期保留历史背景。 |
+| 副本与临时文件 | 在展示包、正式图、正式汇总和早期重跑的 CSV/PDF/PNG 范围内发现 25 组按 SHA-256 字节相同的副本，包括正式 intervals、mode mass 和候选损失图。保留展示包及 ZIP，规范源在 `outputs/`。`__pycache__`、`outputs/.mpl`、`.DS_Store`、`.Rhistory` 是缓存或本地辅助文件。 |
+| 分发边界 | 团队交接版发布正式汇总、训练与评估记录、逐 episode 数据、配对区间和 PDF 图。原始数组、benchmark 数据、官方 checkout、权重以及 pilot 和短跑产物留在实验工作区。 |
+
+## 已核对的差异与缺口
+
+- 训练日志最后一轮是 50 episodes，88% / −91.60；正式策略对照中的 K=1 是另一组 100 个配对 episodes，85% / −97.95。报告引用正式策略对照时使用后者。
+- 原报告中的「敏感性完成」指原定 E3 小网格；完整 A5–A6 的证据以 `sensitivity` 为准。旧排期的 Q-normalization 与训练待启动状态已过时。
+- `environment.yml` 只包含受控栈，官方 JAX/OGBench 的运行依赖单独列于 [README](README.md)。上游 D4RL 兼容栈没有用于本项目。
+- 多步 bootstrap 以评估种子为单位，未估计训练种子间方差。Mean Q 和 min Q 延迟在独立运行采集，只作描述性对照。现有延迟档保存汇总和逐 episode 平均值，没有逐 action 时间序列。
+- 原始结果、运行命令、图和细粒度数值见 [EXPERIMENT_RESULTS.md](EXPERIMENT_RESULTS.md)。流水验证历史见 [开发进度](docs/progress.md)。
