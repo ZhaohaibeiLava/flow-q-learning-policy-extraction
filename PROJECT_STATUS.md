@@ -5,7 +5,7 @@
 - Part A 保留 FQL vs. IFQL 受控 critic robustness 比较、覆盖与排序损失分解、α 与 N 敏感性。
 - Part B 的核心贡献是 **Hybrid FQL** 与 **Conservative Hybrid FQL**。两者使用官方 Original FQL 的同一个一步 actor 生成候选，分别用双 critic 的 mean Q 和 min Q 选优。改变 K 只影响推理。
 - 多步实验仅使用 `cube-single-play-singletask-task5-v0`。Q-Normalization 暂缓，官方开关关闭。不开展多步 critic perturbation 实验。Scene 和 AntMaze 留作候选筛选背景。
-- Seeds 0、1、2 的 Original FQL 训练均完成 100 万步，清单只在 `seed` 上有差异。Seed 1 和 Seed 2 的定期评估与运行记录见 [实验结果](EXPERIMENT_RESULTS.md)。正式的 Hybrid 配对对照仍只有 Seed 0。
+- Seeds 0、1、2 的 Original FQL 训练均完成 100 万步，清单只在 `seed` 上有差异。Seed 1 和 Seed 2 的定期评估与运行记录见 [实验结果](EXPERIMENT_RESULTS.md)。三个种子均已完成 mean-Q 与 min-Q 的正式配对对照。
 
 ## 证据与剩余工作
 
@@ -15,7 +15,7 @@
 | 已验证 · 实现 | K=1 直接调用官方策略，两次正式评估的 100 个 K=1 回报与成功标记一致。所有对照复用最终 checkpoint。 |
 | 初步证据 · Seed 0 | Mean-Q K=2 提高回报点估计，区间含零。Min-Q K=2 相对 Original 的逐点回报区间高于零。较大 K 降低成功率；min Q 相比同 K mean Q 的点估计回升，但直接对照区间含零。 |
 | 待验证 · P0 | 完成 Final Report 初稿，区分单步 20 个独立训练种子与多步 100 个评估 episode 的不确定性。 |
-| 待验证 · P0 | 在 Seed 1 和 Seed 2 的最终固定 checkpoint 上执行独立的配对策略评估，检查关键对照方向是否重复。 |
+| 已验证 · 三个训练种子 | 每个 checkpoint 下，两种策略各完成 600 个评估 episodes，K=1 的配对结果一致。跨种子的结果与各自区间见 [实验结果](EXPERIMENT_RESULTS.md#part-b--三个独立训练种子的正式配对评估)。 |
 | 已移出范围 | Q-Normalization、多任务扩展、真实环境 critic perturbation。原解析实验的 learned critic 扩展未执行。 |
 
 ## 项目审计与归档

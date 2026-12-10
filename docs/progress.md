@@ -206,3 +206,7 @@ conda run -n stats-219 python -m scripts.train_original_fql --upstream outputs/u
 ## 2026-12-10 · Seeds 1 与 2 正式训练完成
 
 两次训练均完成 100 万步。核对三个正式运行的配置仅 seed 不同，各自的 11 个定期评估点完整，最终 checkpoint 均已落盘。Seeds 1、2 的配置、日志、完成状态和复现入口纳入团队交接；权重保留在本地。正式 Hybrid 配对对照仍仅完成 Seed 0。
+
+## 2026-12-10 · Seeds 1 与 2 正式 Hybrid 策略对照
+
+复用两个最终 1M checkpoint，各运行 mean Q 与 min Q 的六个 K，评估种子 0–99，共新增 2,400 条逐 episode 记录。两种评分在各 checkpoint 下的 100 条 K=1 回报和成功标记一致。独立核对 checkpoint 哈希、逐 episode 汇总，并用固定 bootstrap 随机种子复算两套对照区间。逐种子汇总、正式图与可复跑命令见 [实验结果](../EXPERIMENT_RESULTS.md)。

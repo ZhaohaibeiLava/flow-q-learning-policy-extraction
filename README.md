@@ -12,7 +12,7 @@ Shared experiments on Flow Q-Learning and policy extraction.
 
 ## Final Report 交接
 
-先读 [报告大纲](REPORT_OUTLINE.md) 确定叙事与两种 Hybrid 的定义，再用 [正式实验结果](EXPERIMENT_RESULTS.md) 的逐种子或逐 episode CSV、配对区间和 PDF 图写结果。 [项目状态](PROJECT_STATUS.md) 记录证据边界与待办。Part A 的区间基于 20 个独立种子，Part B 的区间来自固定 Seed 0 checkpoint 上的 100 个配对 episodes。Original 的 Seeds 0、1、2 已训练完成，正式 Hybrid 对照仅完成 Seed 0。Q-normalization 暂缓。
+先读 [报告大纲](REPORT_OUTLINE.md) 确定叙事与两种 Hybrid 的定义，再用 [正式实验结果](EXPERIMENT_RESULTS.md) 的逐种子或逐 episode CSV、配对区间和 PDF 图写结果。 [项目状态](PROJECT_STATUS.md) 记录证据边界与待办。Part A 的区间基于 20 个独立种子，Part B 的区间按训练种子计算，每个固定 checkpoint 使用 100 个配对 episodes。Seeds 0、1、2 均已完成 Original 训练与正式 Hybrid 对照。Q-normalization 暂缓。
 
 仓库中的正式统计和图表可直接用于写作。重新训练或重新评估需要按下文取得依赖和数据，并生成相应 checkpoint。官方 FQL checkout 单独获取，保留其 MIT 许可证。 [上游许可证](https://github.com/seohongpark/fql/blob/e8cd16eb490332924dfa2492097219f181765933/LICENSE)
 

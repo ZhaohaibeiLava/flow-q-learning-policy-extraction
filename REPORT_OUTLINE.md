@@ -27,8 +27,8 @@
 
 ## 5. Multi-Step Benchmark
 
-- **协议**。使用 Cube Single Task 5。Original FQL 训练 1M 更新，固定 checkpoint 比较 K=1、2、4、8、16、32；每组 100 个配对 episodes。Original 已完成三个训练种子，正式 Hybrid 配对对照仅完成 Seed 0。训练日志的 50-episode 定期评估单列。
-- **回报与成功率**。先给描述性结果，随后给相同 K 的 min vs. mean 和两种策略相对 Original 的配对区间。突出小 K 回报点估计、较大 K 的成功率退化与 min Q 的不确定缓解幅度。
+- **协议**。使用 Cube Single Task 5。Original FQL 训练 1M 更新，固定 checkpoint 比较 K=1、2、4、8、16、32；每组 100 个配对 episodes。三个独立训练种子均已完成 Original 训练和正式 Hybrid 配对对照。训练日志的 50-episode 定期评估单列。
+- **回报与成功率**。先给描述性结果，随后给相同 K 的 min vs. mean 和两种策略相对 Original 的配对区间。按训练种子呈现小 K 的回报差、大 K 的成功率差及同 K 的 min Q 对照，区分可重复模式和随训练种子变化的结果。
 - **推理开销**。给出预热后单动作延迟、return–latency 图与评估轮换协议。分开报告受控批量计时和多步单动作计时。不同评分方式的计时来自独立运行。
 
 ## 6. Discussion
@@ -37,4 +37,4 @@
 
 ## 7. Conclusion
 
-总结固定 checkpoint 下观察到的小 K 收益和大 K 成功率风险。跨训练种子完成前，用 seed-conditional 的措辞。定稿的表格、置信区间、图和数据路径取自 [EXPERIMENT_RESULTS.md](EXPERIMENT_RESULTS.md)，范围和剩余事项取自 [PROJECT_STATUS.md](PROJECT_STATUS.md)。
+总结三套 checkpoint 下的小 K 回报与大 K 成功率，说明哪些方向重复。逐点区间仍只描述各固定 checkpoint 内的评估变异。定稿的表格、置信区间、图和数据路径取自 [EXPERIMENT_RESULTS.md](EXPERIMENT_RESULTS.md)，范围和剩余事项取自 [PROJECT_STATUS.md](PROJECT_STATUS.md)。
