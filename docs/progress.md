@@ -194,3 +194,10 @@ conda run -n stats-219 python -m scripts.train_original_fql --upstream outputs/u
 ## Final Report 团队交接
 
 交接分支收录正式单步与多步证据、复现入口和更新后的 [报告大纲](../REPORT_OUTLINE.md)。本轮沿用已完成的 Seed 0 结果，未启动新实验。发布范围与本地依赖见 [README](../README.md#final-report-交接)。
+
+## 2026-12-10 合并前审查
+
+- 依海贝要求审查 Lezhi 的交接分支。6 项单元测试、语法编译、13 条件 smoke 复现与数组审计通过。
+- 独立重算 954 条单步区间，核对 1,560 条单步逐种子记录，以及 1,200 条多步 episode、12 行合并指标和 48 条多步区间，未发现数值差异。
+- 在临时隔离的 JAX 0.12.1 环境中，用小型测试 agent 检查实际 Hybrid 代码，120 次动作选择、候选前缀、裁剪、两种评分和非法输入检查通过。
+- 未发现阻止合并的问题。原实验代码和结果未改动；完整范围、命令和未重跑训练的边界见 [审查记录](branch_review_2026-12-10.md)。
