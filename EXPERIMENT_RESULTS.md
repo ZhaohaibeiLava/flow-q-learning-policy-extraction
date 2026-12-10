@@ -20,7 +20,7 @@
 
 **受控推理计时。** 独立 CPU 批量计时使用种子 1001、192 组、单线程和 7 次重复。中位批延迟 FQL 0.053 ms、IFQL N=32 为 18.71 ms、N=128 为 90.71 ms。该单位是整批，Part B 使用单状态每动作计时。 [计时配置和结果](outputs/results/formal/policy_benchmark.json)
 
-**证据与复现。** [正式配置](outputs/results/formal/config.json) · [补充配置](outputs/results/supplement/config.json) · [主区间](outputs/results/formal/summary/intervals.csv) · [逐种子结果](outputs/results/formal/summary/per_seed.csv) · [补充区间](outputs/results/supplement/summary/intervals.csv) · [回报图](outputs/figures/formal/true_return.pdf) · [候选损失图](outputs/figures/formal/candidate_losses.pdf) · [配对降幅图](outputs/figures/formal/paired_difference.pdf)。原始输入、逐条件数组和权重分别在同名 `outputs/results/{formal,supplement}/seed_*/` 与 `outputs/checkpoints/{formal,supplement}/seed_*/`。使用 [README](README.md#单步实验复现) 的 CPU 命令复跑。
+**证据与复现。** [正式配置](outputs/results/formal/config.json) · [补充配置](outputs/results/supplement/config.json) · [主区间](outputs/results/formal/summary/intervals.csv) · [逐种子结果](outputs/results/formal/summary/per_seed.csv) · [补充区间](outputs/results/supplement/summary/intervals.csv) · [回报图](outputs/figures/formal/true_return.pdf) · [候选损失图](outputs/figures/formal/candidate_losses.pdf) · [配对降幅图](outputs/figures/formal/paired_difference.pdf)。原始输入、逐条件数组和权重分别在同名 `outputs/results/{formal,supplement}/seed_*/` 与 `outputs/checkpoints/{formal,supplement}/seed_*/`。使用 [README](README.md#reproduce-the-single-step-experiments) 的 CPU 命令复跑。
 
 ## A5–A6 · α 与 N 敏感性分析
 
@@ -138,7 +138,7 @@ Q-normalization 已从当前正式实验范围移出。官方配置 `normalize_q
 
 **完成情况。** 从洛杉矶时间 2026-12-09 10:21:54 到 17:12:58，约 6 小时 51 分钟，日志最终吞吐 40.65 步/秒。80 万、90 万、100 万步的回报分别为 −81.00、−123.94、−91.60，成功率为 96%、78%、88%。按论文取最后三个评估点，单种子平均成功率为 87.3%，平均回报 −98.85。训练日志只存这一协议的聚合结果，同一 1M checkpoint 在随后 100 个配对 episodes 下得到 Original 回报 −97.95、成功率 85%。两组数字使用不同的评估样本。跨训练种子的方差尚未估计。
 
-[训练配置](outputs/results/fql_cube_task5_seed0_1m/config.json) · [训练指标](outputs/results/fql_cube_task5_seed0_1m/progress.jsonl) · [评估日志](outputs/results/fql_cube_task5_seed0_1m/evaluation.jsonl) · [启动与运行时刻](outputs/results/fql_cube_task5_seed0_1m/launches.jsonl) · [完成状态](outputs/results/fql_cube_task5_seed0_1m/status.json) · 本地最终 checkpoint `outputs/checkpoints/fql_cube_task5_seed0_1m/params_1000000.pkl`。启动和恢复见 [README](README.md#多步实验复现)。
+[训练配置](outputs/results/fql_cube_task5_seed0_1m/config.json) · [训练指标](outputs/results/fql_cube_task5_seed0_1m/progress.jsonl) · [评估日志](outputs/results/fql_cube_task5_seed0_1m/evaluation.jsonl) · [启动与运行时刻](outputs/results/fql_cube_task5_seed0_1m/launches.jsonl) · [完成状态](outputs/results/fql_cube_task5_seed0_1m/status.json) · 本地最终 checkpoint `outputs/checkpoints/fql_cube_task5_seed0_1m/params_1000000.pkl`。启动和恢复见 [README](README.md#reproduce-the-multi-step-experiments)。
 
 ### Hybrid FQL 推理实现与功能测试
 
