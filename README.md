@@ -12,7 +12,7 @@ Shared experiments on Flow Q-Learning and policy extraction.
 
 ## Final Report 交接
 
-先读 [报告大纲](REPORT_OUTLINE.md) 确定叙事与两种 Hybrid 的定义，再用 [正式实验结果](EXPERIMENT_RESULTS.md) 的逐种子或逐 episode CSV、配对区间和 PDF 图写结果。 [项目状态](PROJECT_STATUS.md) 记录证据边界与待办。Part A 的区间基于 20 个独立种子，Part B 的区间来自固定 Seed 0 checkpoint 上的 100 个配对 episodes。Seed 1 尚待训练，Q-normalization 暂缓。
+先读 [报告大纲](REPORT_OUTLINE.md) 确定叙事与两种 Hybrid 的定义，再用 [正式实验结果](EXPERIMENT_RESULTS.md) 的逐种子或逐 episode CSV、配对区间和 PDF 图写结果。 [项目状态](PROJECT_STATUS.md) 记录证据边界与待办。Part A 的区间基于 20 个独立种子，Part B 的区间来自固定 Seed 0 checkpoint 上的 100 个配对 episodes。Original 的 Seeds 0、1、2 已训练完成，正式 Hybrid 对照仅完成 Seed 0。Q-normalization 暂缓。
 
 仓库中的正式统计和图表可直接用于写作。重新训练或重新评估需要按下文取得依赖和数据，并生成相应 checkpoint。官方 FQL checkout 单独获取，保留其 MIT 许可证。 [上游许可证](https://github.com/seohongpark/fql/blob/e8cd16eb490332924dfa2492097219f181765933/LICENSE)
 
@@ -83,4 +83,4 @@ conda run -n stats-219 python -c 'from ogbench.utils import download_datasets; d
 conda run -n stats-219 python -m scripts.train_original_fql --upstream outputs/upstream/fql --run-id fql_cube_task5_seed0_reproduction
 ```
 
-现有 1M 权重、mean/min Q 正式评估、配对分析和图的精确路径与命令见 [实验结果](EXPERIMENT_RESULTS.md)。官方 checkout、大文件及大部分新结果在现有 Git 忽略范围内，换工作区时需另行保留或按命令重建。Seed 1 需要先显式支持训练 seed，见 [项目状态](PROJECT_STATUS.md)。
+现有 1M 权重、mean/min Q 正式评估、配对分析和图的精确路径与命令见 [实验结果](EXPERIMENT_RESULTS.md)。官方 checkout、大文件及大部分新结果在现有 Git 忽略范围内，换工作区时需另行保留或按命令重建。Seeds 1、2 已完成正式训练。使用 `--seed 1` 或 `--seed 2` 与独立 run ID 复现，恢复时保留原 run ID 和 seed。配置与定期评估见 [实验结果](EXPERIMENT_RESULTS.md)。

@@ -140,6 +140,18 @@ Q-normalization 已从当前正式实验范围移出。官方配置 `normalize_q
 
 [训练配置](outputs/results/fql_cube_task5_seed0_1m/config.json) · [训练指标](outputs/results/fql_cube_task5_seed0_1m/progress.jsonl) · [评估日志](outputs/results/fql_cube_task5_seed0_1m/evaluation.jsonl) · [启动与运行时刻](outputs/results/fql_cube_task5_seed0_1m/launches.jsonl) · [完成状态](outputs/results/fql_cube_task5_seed0_1m/status.json) · 本地最终 checkpoint `outputs/checkpoints/fql_cube_task5_seed0_1m/params_1000000.pkl`。启动和恢复见 [README](README.md#多步实验复现)。
 
+### Original FQL · Seed 1 和 Seed 2 正式训练
+
+两次训练都从各自的随机初始化开始。三份运行清单仅 `seed` 不同。Seed 1 于 2026-12-10 04:54 完成，监控确认其最终 checkpoint 后于 04:59 启动 Seed 2，Seed 2 于 11:52 完成（洛杉矶时间）。两次新训练均保存了最终 1M checkpoint，权重保留在本地。
+
+| Seed | 1M 回报 | 1M 成功率 | 最后三次平均回报 | 最后三次平均成功率 | 运行记录 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 0 | -91.60 | 88% | -98.85 | 87.3% | [配置](outputs/results/fql_cube_task5_seed0_1m/config.json) · [评估日志](outputs/results/fql_cube_task5_seed0_1m/evaluation.jsonl) · [完成状态](outputs/results/fql_cube_task5_seed0_1m/status.json) |
+| 1 | -84.24 | 94% | -102.01 | 86.0% | [配置](outputs/results/fql_cube_task5_seed1_1m/config.json) · [评估日志](outputs/results/fql_cube_task5_seed1_1m/evaluation.jsonl) · [完成状态](outputs/results/fql_cube_task5_seed1_1m/status.json) |
+| 2 | -130.74 | 64% | -112.53 | 82.7% | [配置](outputs/results/fql_cube_task5_seed2_1m/config.json) · [评估日志](outputs/results/fql_cube_task5_seed2_1m/evaluation.jsonl) · [完成状态](outputs/results/fql_cube_task5_seed2_1m/status.json) |
+
+每个定期评估点使用 50 个 episodes。最后三次为 800k、900k、1M。表中结果描述 Original FQL 的定期训练评估。后续正式 Hybrid 策略对照仍只完成 Seed 0，Seed 1 和 Seed 2 的配对评估待做。发布版启动记录使用通用 Python 命令和相对路径。
+
 ### Hybrid FQL 推理实现与功能测试
 
 对每个状态，使用同一个训练好的 one-step actor 批量生成 K 个动作，裁剪到官方动作范围，然后用训练好的两个在线 critic 为候选动作打分。对每个候选取两路 Q 值的均值，执行均值最大的动作。支持 K=1、2、4、8、16、32。K=1 直接调用官方 `sample_actions`。K>1 的第一个 latent 使用同一官方随机键，其余使用派生键，使候选 noise 序列可按 K 取前缀。Conservative 评分使用同一批候选，见本页后续正式对照。 [策略实现](src/hybrid_fql.py)

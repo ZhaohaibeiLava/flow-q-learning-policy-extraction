@@ -27,7 +27,7 @@
 
 ## 5. Multi-Step Benchmark
 
-- **协议**。使用 Cube Single Task 5。Original FQL 训练 1M 更新，固定 checkpoint 比较 K=1、2、4、8、16、32；每组 100 个配对 episodes。说明 Seed 0 已完成和 Seed 1 的状态，并区分训练日志的 50-episode 定期评估。
+- **协议**。使用 Cube Single Task 5。Original FQL 训练 1M 更新，固定 checkpoint 比较 K=1、2、4、8、16、32；每组 100 个配对 episodes。Original 已完成三个训练种子，正式 Hybrid 配对对照仅完成 Seed 0。训练日志的 50-episode 定期评估单列。
 - **回报与成功率**。先给描述性结果，随后给相同 K 的 min vs. mean 和两种策略相对 Original 的配对区间。突出小 K 回报点估计、较大 K 的成功率退化与 min Q 的不确定缓解幅度。
 - **推理开销**。给出预热后单动作延迟、return–latency 图与评估轮换协议。分开报告受控批量计时和多步单动作计时。不同评分方式的计时来自独立运行。
 

@@ -10,6 +10,6 @@
 ## 后续会话交接
 
 - 优先阅读 [PROJECT_STATUS.md](PROJECT_STATUS.md)、[EXPERIMENT_RESULTS.md](EXPERIMENT_RESULTS.md)、[REPORT_OUTLINE.md](REPORT_OUTLINE.md) 和 [README.md](README.md)。旧排期、原单步报告和 [开发进度](docs/progress.md) 用于历史追溯。结果以运行清单、原始数据、日志和 checkpoint 为准。
-- 当前多步范围只有 Cube Single Task 5，比较官方 Original FQL、mean-Q Hybrid 与 min-Q Conservative Hybrid。Q-normalization 关闭。Seed 0 已完成；Seed 1 尚待训练，当前入口仍把 seed 固定为 0。新训练使用授权的不同 run ID，并显式记录训练 seed。
+- 当前多步范围只有 Cube Single Task 5，比较官方 Original FQL、mean-Q Hybrid 与 min-Q Conservative Hybrid。Q-normalization 关闭。Seeds 0、1、2 均已完成 Original FQL 训练，正式 Hybrid 策略对照仅完成 Seed 0。新训练使用授权的不同 run ID，并显式传入 `--seed`。
 - 单步使用 PyTorch，多步复用 `outputs/upstream/fql` 的固定官方 JAX 提交。保持官方训练机制，扩展放在项目自身模块。复用同一 checkpoint 和配对评估种子，不将固定 checkpoint 的 episode-bootstrap 区间解释为训练种子间的不确定性。
 - 保留本地正式数据和权重的原路径，避免打断恢复、哈希核验和引用。大部分新产物按现有 Git 忽略规则存于本地。区分实际已完成结果、短跑、历史计划与候选扩展。

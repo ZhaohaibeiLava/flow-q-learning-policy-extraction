@@ -315,3 +315,17 @@ __pycache__/
 !/outputs/figures/conservative_hybrid_fql_cube_task5_seed0_1m_comparison/
 !/outputs/figures/conservative_hybrid_fql_cube_task5_seed0_1m_comparison/paired_differences.pdf
 !/outputs/figures/conservative_hybrid_fql_cube_task5_seed0_1m_comparison/policy_comparison.pdf
+
+# Publish only the formal Seed 1 and Seed 2 training records.
+!/outputs/results/fql_cube_task5_seed1_1m/
+!/outputs/results/fql_cube_task5_seed1_1m/config.json
+!/outputs/results/fql_cube_task5_seed1_1m/evaluation.jsonl
+!/outputs/results/fql_cube_task5_seed1_1m/progress.jsonl
+!/outputs/results/fql_cube_task5_seed1_1m/status.json
+!/outputs/results/fql_cube_task5_seed1_1m/launches.jsonl
+!/outputs/results/fql_cube_task5_seed2_1m/
+!/outputs/results/fql_cube_task5_seed2_1m/config.json
+!/outputs/results/fql_cube_task5_seed2_1m/evaluation.jsonl
+!/outputs/results/fql_cube_task5_seed2_1m/progress.jsonl
+!/outputs/results/fql_cube_task5_seed2_1m/status.json
+!/outputs/results/fql_cube_task5_seed2_1m/launches.jsonl

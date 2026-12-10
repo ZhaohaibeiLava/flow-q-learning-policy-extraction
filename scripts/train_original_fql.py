@@ -19,7 +19,6 @@ from time import perf_counter
 
 TASK = "cube-single-play-singletask-task5-v0"
 UPSTREAM = "e8cd16eb490332924dfa2492097219f181765933"
-SEED = 0
 STEPS = 1_000_000
 SAVE_EVERY = 100_000
 EVAL_EVERY = 100_000
@@ -78,7 +77,7 @@ def train(args, results, checkpoints):
     signal.signal(signal.SIGINT, request_stop)
     status = results / "status.json"
     progress = results / "progress.jsonl"
-    state = dict(pid=os.getpid(), state="initializing", step=None)
+    state = dict(pid=os.getpid(), seed=args.seed, state="initializing", step=None)
 
     def report(**fields):
         state.update(fields, time=timestamp())
@@ -98,26 +97,26 @@ def train(args, results, checkpoints):
         env.close()
         evaluation_env = EpisodeMonitor(ogbench.make_env_and_datasets(TASK, env_only=True),
                                         filter_regexes=[".*privileged.*", ".*proprio.*"])
-        evaluation_env.reset(seed=SEED)
+        evaluation_env.reset(seed=args.seed)
         for data in (train_data, val):
             data["actions"] = np.clip(data["actions"], -1 + 1e-5, 1 - 1e-5)
         dataset = ReplayBuffer.create_from_initial_dataset(train_data,
                                                           size=max(2_000_000, len(train_data["actions"]) + 1))
         validation = Dataset.create(**val)
-        random.seed(SEED)
-        np.random.seed(SEED)
+        random.seed(args.seed)
+        np.random.seed(args.seed)
         example = dataset.sample(1)
         config = get_config()
         config.alpha = 300.0
         if config.normalize_q_loss or config.q_agg != "mean" or config.batch_size != 256:
             raise RuntimeError("Unexpected upstream Original FQL defaults")
-        agent = FQLAgent.create(SEED, example["observations"], example["actions"], config)
+        agent = FQLAgent.create(args.seed, example["observations"], example["actions"], config)
         save_every = 10 if args.smoke else SAVE_EVERY
         eval_every = 10 if args.smoke else EVAL_EVERY
         eval_episodes = 2 if args.smoke else 50
         target = 20 if args.smoke else STEPS
         end = args.stop_at or target
-        manifest = dict(task=TASK, seed=SEED, updates=target, online_steps=0,
+        manifest = dict(task=TASK, seed=args.seed, updates=target, online_steps=0,
                         save_every=save_every, eval_every=eval_every, eval_episodes=eval_episodes,
                         log_every=1 if args.smoke else LOG_EVERY,
                         upstream_commit=UPSTREAM, agent=dict(agent.config), datasets_sha256=datasets,
@@ -126,6 +125,11 @@ def train(args, results, checkpoints):
                                   ("jax", "jaxlib", "flax", "optax", "ogbench", "gymnasium", "mujoco", "numpy")})
         # JSON normalizes tuple-valued agent settings for exact comparison on resume.
         manifest = json.loads(json.dumps(manifest))
+        if args.match_config is not None:
+            reference = json.loads(args.match_config.read_text())
+            reference["seed"] = args.seed
+            if reference != manifest:
+                raise RuntimeError("Training configuration differs from the reference beyond seed")
         manifest_path = results / "config.json"
         if manifest_path.exists():
             if json.loads(manifest_path.read_text()) != manifest:
@@ -218,6 +222,8 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--upstream", type=Path, required=True)
     cli.add_argument("--run-id", required=True)
+    cli.add_argument("--seed", type=int, default=0, help="Training seed (default: 0)")
+    cli.add_argument("--match-config", type=Path, help="Require a reference run config to match except for seed")
     cli.add_argument("--resume", action="store_true")
     cli.add_argument("--smoke", action="store_true")
     cli.add_argument("--stop-at", type=int, help="Limit a smoke run to an earlier step")
@@ -225,6 +231,8 @@ def main():
     args = cli.parse_args()
     if args.run_id in {"", ".", ".."} or Path(args.run_id).name != args.run_id:
         cli.error("--run-id must be a single directory name")
+    if not 0 <= args.seed < 2**32:
+        cli.error("--seed must be an unsigned 32-bit integer")
     if args.stop_at is not None and (not args.smoke or not 1 <= args.stop_at <= 20):
         cli.error("--stop-at is only for smoke steps 1–20")
     args.upstream = args.upstream.resolve()
@@ -246,6 +254,8 @@ def main():
     if args.resume:
         if not (results / "config.json").is_file() or not list(checkpoints.glob("params_*.pkl")):
             cli.error("Resume requires the original config and a saved checkpoint")
+        if json.loads((results / "config.json").read_text())["seed"] != args.seed:
+            cli.error("--seed must match the saved run configuration")
     else:
         if results.exists() or checkpoints.exists():
             cli.error("Run ID already exists. Choose a fresh ID or use --resume")
@@ -257,7 +267,7 @@ def main():
     with (results / "train.log").open("a") as output:
         process = subprocess.Popen(cmd, env=environment, stdin=subprocess.DEVNULL, stdout=output,
                                    stderr=subprocess.STDOUT, start_new_session=True)
-    record = dict(time=timestamp(), launch_pid=process.pid,
+    record = dict(time=timestamp(), launch_pid=process.pid, seed=args.seed,
                   command=f"JAX_PLATFORMS=cpu WANDB_MODE=disabled {shlex.join(cmd)}",
                   cwd=str(Path.cwd()), results=str(results.resolve()),
                   checkpoints=str(checkpoints.resolve()), resume=args.resume)
