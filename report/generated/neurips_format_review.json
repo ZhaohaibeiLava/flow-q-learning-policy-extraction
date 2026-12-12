@@ -1,0 +1,124 @@
+{
+  "reviewed_date": "2026-12-11",
+  "purpose": "Primary-source NeurIPS formatting audit for the STATS 219 report",
+  "official_sources": {
+    "call_for_papers": "https://nips.cc/Conferences/2025/CallForPapers",
+    "style_archive": "https://media.neurips.cc/Conferences/NeurIPS2025/Styles.zip",
+    "archive_files_reviewed": [
+      "Styles/neurips_2025.sty",
+      "Styles/neurips_2025.tex",
+      "Styles/neurips_2025.pdf"
+    ],
+    "stylesheet_sha256": "67a960f35da6fecb5a0ce0202fa400459f4c8bb6c294f1a3fdd82fbbd39244c2",
+    "existing_report_stylesheet_identical": true,
+    "preprint_notice_from_actual_style": "Preprint.",
+    "guide_prose_caveat": "The example TeX prose describes a longer preprint notice. The actual stylesheet defines only 'Preprint.'. Preserve the stylesheet output rather than copying the stale prose."
+  },
+  "official_requirements": [
+    {
+      "topic": "Template and mode",
+      "rule": "Use the official unmodified NeurIPS 2025 style. The preprint option is appropriate for a named public preprint; final is for accepted papers.",
+      "evidence": "Call for papers: Paper Formatting Instructions and Preprints; official guide: Preprint option."
+    },
+    {
+      "topic": "Body geometry and typography",
+      "rule": "Retain the 5.5 by 9 inch text block, US Letter page, 10 point body text with 11 point leading, default Times family, unindented paragraphs and template spacing.",
+      "evidence": "Official guide: General formatting instructions and Final instructions; stylesheet geometry and normalsize definitions."
+    },
+    {
+      "topic": "Title and authors",
+      "rule": "Let the template set the bold centered 17 point title between its rules and bold author names. Put two coauthors side by side with their affiliation.",
+      "evidence": "Official guide: General formatting instructions and author example."
+    },
+    {
+      "topic": "Abstract",
+      "rule": "Use one paragraph in the abstract environment. Preserve its inset margins and the template's centered bold Abstract heading.",
+      "evidence": "Official guide: abstract example."
+    },
+    {
+      "topic": "Headings",
+      "rule": "Use sentence-case headings except proper nouns. Section, subsection and paragraph macros set the required bold heading hierarchy.",
+      "evidence": "Official guide: Headings: first level; stylesheet section definitions."
+    },
+    {
+      "topic": "Run-in headings",
+      "rule": "The paragraph macro is explicitly supported and produces an inline bold heading followed by normal body text.",
+      "evidence": "Official guide: Paragraphs; stylesheet paragraph definition."
+    },
+    {
+      "topic": "Figures",
+      "rule": "Use consecutively numbered captions below figures. Artwork must be legible in color and grayscale.",
+      "evidence": "Official guide: Figures."
+    },
+    {
+      "topic": "Tables",
+      "rule": "Center tables and place consecutively numbered captions above them. Avoid vertical rules; booktabs is recommended.",
+      "evidence": "Official guide: Tables."
+    },
+    {
+      "topic": "Citations and references",
+      "rule": "Author-year and numeric citations are both permitted. Maintain internal consistency. Reference formatting is discretionary if consistent.",
+      "evidence": "Official guide: Citations within the text."
+    },
+    {
+      "topic": "Mathematics",
+      "rule": "Use LaTeX or AMS math environments rather than bare double-dollar display math.",
+      "evidence": "Official guide: Math."
+    },
+    {
+      "topic": "PDF fonts",
+      "rule": "Use embedded Type 1 or TrueType fonts and avoid Type 3 fonts.",
+      "evidence": "Official guide: Preparing PDF files."
+    }
+  ],
+  "published_papers_reviewed": [
+    {
+      "title": "Is Value Learning Really the Main Bottleneck in Offline RL?",
+      "venue": "NeurIPS 2024",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/8ffb4e3118280a66b192b6f06e0e2596-Paper-Conference.pdf",
+      "visual_pages_reviewed": [
+        1,
+        3,
+        5
+      ],
+      "observations": [
+        "Sentence-case bold section headings and selective bold emphasis are used.",
+        "The abstract's research question is italicized; selected contribution markers are bold.",
+        "A main hypothesis is emphasized in bold in the body. This shows that body emphasis is discretionary, not prohibited.",
+        "Figure 1 has its caption below; Table 1 has its caption above. Captions use an optional bold summary lead.",
+        "The table uses compact numeric typography and selected bold scores. This is a paper-specific convention, not a mandatory NeurIPS rule.",
+        "Sections continue across page boundaries rather than starting on new pages.",
+        "Numeric citations are used."
+      ]
+    },
+    {
+      "title": "How to Learn a Useful Critic? Model-based Action-Gradient-Estimator Policy Optimization",
+      "venue": "NeurIPS 2020",
+      "url": "https://proceedings.neurips.cc/paper/2020/file/03255088ed63354a54e0e5ed957e9008-Paper.pdf",
+      "visual_pages_reviewed": [
+        2
+      ],
+      "observations": [
+        "Numbered bold sections and subsections establish the hierarchy.",
+        "Key terms in ordinary prose are often italicized rather than bold.",
+        "Display equations have right-aligned numbers.",
+        "Content continues naturally across pages.",
+        "Numeric citations and colored link borders differ from the Park paper. These choices are not universal formatting requirements."
+      ]
+    }
+  ],
+  "chosen_editorial_conventions_for_this_report": [
+    "Remove full-sentence bold emphasis from the research question; retain its wording in ordinary prose.",
+    "Retain short bold paragraph headings generated by the official paragraph macro. Shorten declarative or instructional labels.",
+    "Use normal-size table captions and prefer the template's normal table text size where the table fits. Do not shrink the report body.",
+    "Keep booktabs tables without vertical rules. Do not bold selected mean estimates merely because their point estimate is largest.",
+    "Use continuous text and normal float placement rather than forcing a new page at every main section.",
+    "Preserve the official preprint notice and place course identity outside the style's notice definition.",
+    "Keep the report's internally consistent author-year citation style; numeric citations are not mandatory."
+  ],
+  "qualifications": [
+    "These are a distinction between explicit template requirements and selected editorial conventions. No single published paper defines all mandatory NeurIPS styling choices.",
+    "The course's five-page body limit is a user requirement, not the NeurIPS 2025 submission limit.",
+    "The report is a course report using preprint formatting, not an accepted NeurIPS paper."
+  ]
+}

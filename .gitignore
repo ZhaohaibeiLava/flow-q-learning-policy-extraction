@@ -315,3 +315,26 @@ __pycache__/
 !/outputs/figures/conservative_hybrid_fql_cube_task5_seed0_1m_comparison/
 !/outputs/figures/conservative_hybrid_fql_cube_task5_seed0_1m_comparison/paired_differences.pdf
 !/outputs/figures/conservative_hybrid_fql_cube_task5_seed0_1m_comparison/policy_comparison.pdf
+
+# Current final report exports.
+!/output/pdf/Stats219_Final_Report.pdf
+!/output/Stats219_Final_Report_Overleaf.zip
+!/output/Stats219_Final_Report_manifest.json
+
+# Local LaTeX compilation intermediates and duplicate compiled PDF.
+/report/*.aux
+/report/*.out
+/report/*.fls
+/report/*.fdb_latexmk
+/report/*.synctex.gz
+/report/main.pdf
+
+# Historical report assets retained locally; current sources are shared.
+/report/build_controlled_summary.py
+/report/evidence/controlled_summary_intervals.csv
+/report/figures/controlled_summary.*
+/report/figures/benchmark_paired.*
+/report/figures/mechanism_*.pdf
+/report/generated/controlled_summary_provenance.json
+/report/generated/mechanism_*
+/report/generated/benchmark_table.tex

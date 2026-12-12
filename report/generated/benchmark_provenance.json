@@ -1,0 +1,298 @@
+{
+  "task": "cube-single-play-singletask-task5-v0",
+  "training_seed": 0,
+  "checkpoint_sha256": "4df97ef68afb2321d0682984d1f65c005b4bae4f92158a3dedeb0dcbe2d19829",
+  "upstream_commit": "e8cd16eb490332924dfa2492097219f181765933",
+  "sources": [
+    {
+      "path": "outputs/results/hybrid_fql_cube_task5_seed0_1m/per_episode.csv",
+      "sha256": "05efc289a6f4ce357c544b94b5deb02c04f0ba5676f72e266d14827f9f091f61"
+    },
+    {
+      "path": "outputs/results/hybrid_fql_cube_task5_seed0_1m/summary.json",
+      "sha256": "068bb2c58fdef28578c725f41fa3fae9af793e942462a47895a0e66e1dc80a9a"
+    },
+    {
+      "path": "outputs/results/conservative_hybrid_fql_cube_task5_seed0_1m/per_episode.csv",
+      "sha256": "fbdecbbe4accab78b74816b863c9522bf072a24793b3708b756b694887ad06e0"
+    },
+    {
+      "path": "outputs/results/conservative_hybrid_fql_cube_task5_seed0_1m/summary.json",
+      "sha256": "93d6b4aca8836bad135ffa36a3f63a487a3eb1e487491214fa5b13ea9dc3b291"
+    },
+    {
+      "path": "outputs/results/conservative_hybrid_fql_cube_task5_seed0_1m_comparison/metrics.csv",
+      "sha256": "3ca7d9b55f6b9ccb4c24a78accbc2ca9d3db6dc81fc021f0d591b1d791f257a0"
+    },
+    {
+      "path": "outputs/results/conservative_hybrid_fql_cube_task5_seed0_1m_comparison/intervals.csv",
+      "sha256": "ced4448dab1dadc5d3a76c3b1bc6c7822d1d53ac89003f45c6d5de0eabf4e230"
+    }
+  ],
+  "checks": {
+    "episode_rows": 1200,
+    "metric_rows": 12,
+    "interval_rows": 36,
+    "identical_k1": true,
+    "shared_manifest": true,
+    "independent_recalculation": "passed"
+  },
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 2026,
+    "resampling_unit": "paired evaluation seed",
+    "interval": "pointwise 95% percentile",
+    "multiple_comparison_adjustment": false
+  },
+  "estimates": {
+    "1:min_vs_mean:episodic_return": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "1:min_vs_mean:success": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "1:min_vs_original:episodic_return": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "1:min_vs_original:success": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "1:mean_vs_original:episodic_return": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "1:mean_vs_original:success": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "2:min_vs_mean:episodic_return": [
+      2.98,
+      -4.48025,
+      10.450249999999995
+    ],
+    "2:min_vs_mean:success": [
+      0.0,
+      -0.07,
+      0.07
+    ],
+    "2:min_vs_original:episodic_return": [
+      13.25,
+      2.18975,
+      23.80025
+    ],
+    "2:min_vs_original:success": [
+      -0.01,
+      -0.1,
+      0.07
+    ],
+    "2:mean_vs_original:episodic_return": [
+      10.27,
+      -0.8604999999999995,
+      21.21025
+    ],
+    "2:mean_vs_original:success": [
+      -0.01,
+      -0.09,
+      0.07
+    ],
+    "4:min_vs_mean:episodic_return": [
+      7.23,
+      -0.7202499999999997,
+      15.790999999999984
+    ],
+    "4:min_vs_mean:success": [
+      0.05,
+      -0.02,
+      0.13
+    ],
+    "4:min_vs_original:episodic_return": [
+      11.5,
+      -0.7802499999999998,
+      23.310249999999996
+    ],
+    "4:min_vs_original:success": [
+      -0.06,
+      -0.14,
+      0.02
+    ],
+    "4:mean_vs_original:episodic_return": [
+      4.27,
+      -8.47025,
+      16.560249999999996
+    ],
+    "4:mean_vs_original:success": [
+      -0.11,
+      -0.2,
+      -0.02
+    ],
+    "8:min_vs_mean:episodic_return": [
+      7.98,
+      -2.2904999999999998,
+      18.39
+    ],
+    "8:min_vs_mean:success": [
+      0.06,
+      -0.01,
+      0.13
+    ],
+    "8:min_vs_original:episodic_return": [
+      4.89,
+      -8.16,
+      17.75049999999999
+    ],
+    "8:min_vs_original:success": [
+      -0.14,
+      -0.24,
+      -0.05
+    ],
+    "8:mean_vs_original:episodic_return": [
+      -3.09,
+      -16.66,
+      10.25
+    ],
+    "8:mean_vs_original:success": [
+      -0.2,
+      -0.3,
+      -0.11
+    ],
+    "16:min_vs_mean:episodic_return": [
+      2.62,
+      -5.55,
+      10.790249999999995
+    ],
+    "16:min_vs_mean:success": [
+      0.03,
+      -0.03,
+      0.09
+    ],
+    "16:min_vs_original:episodic_return": [
+      -2.79,
+      -17.18,
+      11.380249999999997
+    ],
+    "16:min_vs_original:success": [
+      -0.2,
+      -0.3,
+      -0.1
+    ],
+    "16:mean_vs_original:episodic_return": [
+      -5.41,
+      -19.690250000000002,
+      8.460249999999997
+    ],
+    "16:mean_vs_original:success": [
+      -0.23,
+      -0.33,
+      -0.13
+    ],
+    "32:min_vs_mean:episodic_return": [
+      7.1,
+      -2.46,
+      17.42
+    ],
+    "32:min_vs_mean:success": [
+      0.04,
+      -0.02,
+      0.11
+    ],
+    "32:min_vs_original:episodic_return": [
+      -6.16,
+      -21.290499999999998,
+      9.12
+    ],
+    "32:min_vs_original:success": [
+      -0.24,
+      -0.35,
+      -0.13
+    ],
+    "32:mean_vs_original:episodic_return": [
+      -13.26,
+      -28.89075,
+      2.320249999999996
+    ],
+    "32:mean_vs_original:success": [
+      -0.28,
+      -0.38,
+      -0.18
+    ]
+  },
+  "macro_values": {
+    "BenchmarkMeanTwoGain": [
+      10.27,
+      -0.8604999999999995,
+      21.21025
+    ],
+    "BenchmarkMinTwoGain": [
+      13.25,
+      2.18975,
+      23.80025
+    ],
+    "BenchmarkTwoMinMean": [
+      2.98,
+      -4.48025,
+      10.450249999999995
+    ],
+    "BenchmarkMeanThirtyTwoSuccess": [
+      -28.000000000000004,
+      -38.0,
+      -18.0
+    ],
+    "BenchmarkMinThirtyTwoSuccess": [
+      -24.0,
+      -35.0,
+      -13.0
+    ],
+    "BenchmarkThirtyTwoMinMean": [
+      7.1,
+      -2.46,
+      17.42
+    ],
+    "BenchmarkThirtyTwoMinMeanSuccess": [
+      4.0,
+      -2.0,
+      11.0
+    ],
+    "BenchmarkBaselineReturn": [
+      -97.95
+    ],
+    "BenchmarkBaselineSuccess": [
+      85.0
+    ],
+    "BenchmarkMeanOneLatency": [
+      0.16137321629554657
+    ],
+    "BenchmarkMeanTwoLatency": [
+      0.6802626535246273
+    ],
+    "BenchmarkMeanThirtyTwoLatency": [
+      0.8534784432814456
+    ],
+    "BenchmarkMinOneLatency": [
+      0.15581891467611336
+    ],
+    "BenchmarkMinTwoLatency": [
+      0.7032659276361937
+    ],
+    "BenchmarkMinThirtyTwoLatency": [
+      0.8596079859625667
+    ],
+    "BenchmarkMeanTwoLatencyRatio": [
+      4.215461952984577
+    ]
+  },
+  "versions": {
+    "numpy": "2.4.4",
+    "matplotlib": "3.10.9"
+  },
+  "scope": "One task and one trained checkpoint; no training or trajectory replay performed."
+}

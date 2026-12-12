@@ -1,0 +1,541 @@
+{
+  "task": "cube-single-play-singletask-task5-v0",
+  "training_seed": 0,
+  "checkpoint_sha256": "4df97ef68afb2321d0682984d1f65c005b4bae4f92158a3dedeb0dcbe2d19829",
+  "upstream_commit": "e8cd16eb490332924dfa2492097219f181765933",
+  "builder": {
+    "path": "report/build_discounted_assets.py",
+    "sha256": "4f53c9a74b3366047bcc09101a50a38b0628aab098ea83447ec718718680568d"
+  },
+  "sources": [
+    {
+      "path": "outputs/results/hybrid_fql_cube_task5_seed0_1m/per_episode.csv",
+      "sha256": "05efc289a6f4ce357c544b94b5deb02c04f0ba5676f72e266d14827f9f091f61"
+    },
+    {
+      "path": "outputs/results/hybrid_fql_cube_task5_seed0_1m/summary.json",
+      "sha256": "068bb2c58fdef28578c725f41fa3fae9af793e942462a47895a0e66e1dc80a9a"
+    },
+    {
+      "path": "outputs/results/conservative_hybrid_fql_cube_task5_seed0_1m/per_episode.csv",
+      "sha256": "fbdecbbe4accab78b74816b863c9522bf072a24793b3708b756b694887ad06e0"
+    },
+    {
+      "path": "outputs/results/conservative_hybrid_fql_cube_task5_seed0_1m/summary.json",
+      "sha256": "93d6b4aca8836bad135ffa36a3f63a487a3eb1e487491214fa5b13ea9dc3b291"
+    },
+    {
+      "path": "outputs/results/fql_cube_task5_seed0_1m/config.json",
+      "sha256": "82da5b5194a62738552a9cdc832dbd615c09a2e85d9f97688d131fc0fe26a4e8"
+    },
+    {
+      "path": "outputs/results/conservative_hybrid_fql_cube_task5_seed0_1m_comparison/metrics.csv",
+      "sha256": "3ca7d9b55f6b9ccb4c24a78accbc2ca9d3db6dc81fc021f0d591b1d791f257a0"
+    },
+    {
+      "path": "outputs/results/conservative_hybrid_fql_cube_task5_seed0_1m_comparison/intervals.csv",
+      "sha256": "ced4448dab1dadc5d3a76c3b1bc6c7822d1d53ac89003f45c6d5de0eabf4e230"
+    },
+    {
+      "path": "report/generated/benchmark_provenance.json",
+      "sha256": "0aa6318ee970f62de884816a33545e6b64c363d2a67682ba55f534075c8d5b84"
+    },
+    {
+      "path": "report/build_benchmark_assets.py",
+      "sha256": "5d4b5fac607c5413103161bdc0fa0aaa098fae7d97caeb58d3933b2590fd08e9"
+    },
+    {
+      "path": "scripts/evaluate_hybrid_fql.py",
+      "sha256": "43f96a793b15226eee5dbe4504c5a290fe526b6504580c1746e56397e716427f"
+    }
+  ],
+  "primary_sources": [
+    {
+      "url": "https://raw.githubusercontent.com/seohongpark/ogbench/v1.1.0/ogbench/manipspace/envs/cube_env.py",
+      "version": "ogbench v1.1.0",
+      "lines": [
+        26,
+        27,
+        534,
+        552,
+        623,
+        630
+      ],
+      "verified_behavior": "The single variant has one cube; single-task reward is successes minus cube count."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/seohongpark/ogbench/v1.1.0/ogbench/manipspace/envs/manipspace_env.py",
+      "version": "ogbench v1.1.0",
+      "lines": [
+        26,
+        39,
+        415,
+        424
+      ],
+      "verified_behavior": "Goal termination defaults to true; the successful transition ends the episode and reports success."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/seohongpark/ogbench/v1.1.0/ogbench/manipspace/__init__.py",
+      "version": "ogbench v1.1.0",
+      "lines": [
+        171,
+        183
+      ],
+      "verified_behavior": "Cube Single single-task environments have a 200-step TimeLimit."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/seohongpark/ogbench/v1.1.0/ogbench/relabel_utils.py",
+      "version": "ogbench v1.1.0",
+      "lines": [
+        34,
+        46,
+        78,
+        84
+      ],
+      "verified_behavior": "Offline rewards and masks are relabeled from success at the stored current qpos; masks are one minus all-success, rather than evaluation TimeLimit flags."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/seohongpark/fql/e8cd16eb490332924dfa2492097219f181765933/agents/fql.py",
+      "version": "fql e8cd16eb490332924dfa2492097219f181765933",
+      "lines": [
+        21,
+        35
+      ],
+      "verified_behavior": "The target is reward plus discount times mask times target Q at a next action from the original one-step policy."
+    }
+  ],
+  "primary_source_verification": "Tagged/pinned raw source was inspected on 2026-12-11; line numbers are one-based. Remote byte hashes were not recorded; local analysis inputs and outputs are SHA-256 pinned below.",
+  "reconstruction": {
+    "gamma": 0.99,
+    "episode_length_symbol": "L",
+    "success_symbol": "s",
+    "undiscounted_identity": "R = s - L",
+    "formula": "G = sum(t=0..L-1) gamma**t * r_t = -(1 - gamma**(L-s)) / (1-gamma)",
+    "reward_sequence": "L-s rewards of -1, followed by a terminal reward of 0 if s=1",
+    "failure_horizon": 200,
+    "discount_origin": "First observed transition has exponent zero",
+    "time_limit": "The sum ends at the recorded termination or 200-step truncation; no tail value is added."
+  },
+  "checks": {
+    "episode_rows": 1200,
+    "episodes_per_setting": 100,
+    "settings": 12,
+    "paired_environment_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99
+    ],
+    "return_equals_success_minus_length_rows": 1200,
+    "failures_all_length_200": true,
+    "failure_rows": 328,
+    "failure_rows_by_rule": {
+      "mean": 173,
+      "min": 155
+    },
+    "identical_k1_outcomes": true,
+    "shared_manifest": true,
+    "explicit_reward_sum_reconstruction": "passed",
+    "existing_metric_rows_verified": 12,
+    "existing_interval_rows_verified": 36,
+    "discounted_metric_rows": 12,
+    "discounted_interval_rows": 18,
+    "independent_recalculation": "passed"
+  },
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 2026,
+    "rng": "NumPy default_rng",
+    "draw_call": "default_rng(2026).integers(100, size=(10000, 100))",
+    "index_matrix_sha256": "c58ebfad1931e62828965eacc46d32587c326e32c5293cc611dc7e61e4b43656",
+    "index_matrix_hash_encoding": "C-order little-endian int64",
+    "shared_index_matrix": true,
+    "resampling_unit": "paired evaluation seed (episode)",
+    "conditioning": "One fixed checkpoint and one training seed",
+    "interval": "pointwise 95% percentile",
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "quantile_method": "NumPy percentile default linear",
+    "multiple_comparison_adjustment": false
+  },
+  "estimates": {
+    "1:min_vs_mean:discounted_return": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "1:min_vs_original:discounted_return": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "1:mean_vs_original:discounted_return": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "2:min_vs_mean:discounted_return": [
+      0.6772025515584772,
+      -1.5527847840313225,
+      2.88155749627411
+    ],
+    "2:min_vs_original:discounted_return": [
+      6.04224983345435,
+      2.6566951244310433,
+      9.289788880373626
+    ],
+    "2:mean_vs_original:discounted_return": [
+      5.3650472818958725,
+      1.9113605992792793,
+      8.722347903946135
+    ],
+    "4:min_vs_mean:discounted_return": [
+      2.0209537242667155,
+      -0.3905267672652125,
+      4.605175161289299
+    ],
+    "4:min_vs_original:discounted_return": [
+      6.737165884781023,
+      2.80830684862788,
+      10.562942403461864
+    ],
+    "4:mean_vs_original:discounted_return": [
+      4.7162121605143055,
+      0.6348868263908081,
+      8.615220045211823
+    ],
+    "8:min_vs_mean:discounted_return": [
+      2.449260462052697,
+      -0.8268336993716321,
+      5.778411792220421
+    ],
+    "8:min_vs_original:discounted_return": [
+      5.528218088906727,
+      1.4156919817159255,
+      9.60016055246653
+    ],
+    "8:mean_vs_original:discounted_return": [
+      3.078957626854032,
+      -1.2001889446395686,
+      7.338599749259756
+    ],
+    "16:min_vs_mean:discounted_return": [
+      0.6525827439012234,
+      -1.9050823048736827,
+      3.2136411740455455
+    ],
+    "16:min_vs_original:discounted_return": [
+      3.485157486308262,
+      -1.0965730950275772,
+      7.945985755830851
+    ],
+    "16:mean_vs_original:discounted_return": [
+      2.8325747424070387,
+      -1.771552570013444,
+      7.295958407071447
+    ],
+    "32:min_vs_mean:discounted_return": [
+      2.3121033192773153,
+      -0.777976879571556,
+      5.684576401804805
+    ],
+    "32:min_vs_original:discounted_return": [
+      2.8534246455033863,
+      -2.0758647725527766,
+      7.8116399424503555
+    ],
+    "32:mean_vs_original:discounted_return": [
+      0.5413213262260704,
+      -4.49834519019324,
+      5.596703189734506
+    ]
+  },
+  "macro_values": {
+    "DiscountedBaselineReturn": [
+      -57.9332488901646
+    ],
+    "DiscountedMeanOneReturn": [
+      -57.9332488901646
+    ],
+    "DiscountedMeanOneGain": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "DiscountedMinOneReturn": [
+      -57.9332488901646
+    ],
+    "DiscountedMinOneGain": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "DiscountedOneMinMean": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "DiscountedMeanTwoReturn": [
+      -52.568201608268716
+    ],
+    "DiscountedMeanTwoGain": [
+      5.3650472818958725,
+      1.9113605992792793,
+      8.722347903946135
+    ],
+    "DiscountedMinTwoReturn": [
+      -51.89099905671024
+    ],
+    "DiscountedMinTwoGain": [
+      6.04224983345435,
+      2.6566951244310433,
+      9.289788880373626
+    ],
+    "DiscountedTwoMinMean": [
+      0.6772025515584772,
+      -1.5527847840313225,
+      2.88155749627411
+    ],
+    "DiscountedMeanFourReturn": [
+      -53.217036729650296
+    ],
+    "DiscountedMeanFourGain": [
+      4.7162121605143055,
+      0.6348868263908081,
+      8.615220045211823
+    ],
+    "DiscountedMinFourReturn": [
+      -51.19608300538358
+    ],
+    "DiscountedMinFourGain": [
+      6.737165884781023,
+      2.80830684862788,
+      10.562942403461864
+    ],
+    "DiscountedFourMinMean": [
+      2.0209537242667155,
+      -0.3905267672652125,
+      4.605175161289299
+    ],
+    "DiscountedMeanEightReturn": [
+      -54.85429126331056
+    ],
+    "DiscountedMeanEightGain": [
+      3.078957626854032,
+      -1.2001889446395686,
+      7.338599749259756
+    ],
+    "DiscountedMinEightReturn": [
+      -52.40503080125787
+    ],
+    "DiscountedMinEightGain": [
+      5.528218088906727,
+      1.4156919817159255,
+      9.60016055246653
+    ],
+    "DiscountedEightMinMean": [
+      2.449260462052697,
+      -0.8268336993716321,
+      5.778411792220421
+    ],
+    "DiscountedMeanSixteenReturn": [
+      -55.10067414775755
+    ],
+    "DiscountedMeanSixteenGain": [
+      2.8325747424070387,
+      -1.771552570013444,
+      7.295958407071447
+    ],
+    "DiscountedMinSixteenReturn": [
+      -54.448091403856345
+    ],
+    "DiscountedMinSixteenGain": [
+      3.485157486308262,
+      -1.0965730950275772,
+      7.945985755830851
+    ],
+    "DiscountedSixteenMinMean": [
+      0.6525827439012234,
+      -1.9050823048736827,
+      3.2136411740455455
+    ],
+    "DiscountedMeanThirtyTwoReturn": [
+      -57.39192756393852
+    ],
+    "DiscountedMeanThirtyTwoGain": [
+      0.5413213262260704,
+      -4.49834519019324,
+      5.596703189734506
+    ],
+    "DiscountedMinThirtyTwoReturn": [
+      -55.07982424466121
+    ],
+    "DiscountedMinThirtyTwoGain": [
+      2.8534246455033863,
+      -2.0758647725527766,
+      7.8116399424503555
+    ],
+    "DiscountedThirtyTwoMinMean": [
+      2.3121033192773153,
+      -0.777976879571556,
+      5.684576401804805
+    ]
+  },
+  "figure": {
+    "size_inches": [
+      5.5,
+      2.18
+    ],
+    "minimum_font_points": 8,
+    "contrasts": [
+      "mean_vs_original",
+      "min_vs_original"
+    ],
+    "k_grid": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "error_bars": "pointwise paired 95% percentile intervals",
+    "vector_pdf": true,
+    "embedded_font_type": 42
+  },
+  "table": {
+    "normal_body_font_points": 10,
+    "tabcolsep_points": 4.5,
+    "font_scaling": false
+  },
+  "outputs": [
+    {
+      "path": "report/generated/discounted_metrics.csv",
+      "sha256": "d7144761f7fb5117d35f83d88a5a8192cea4bf2e97e6615ca06462d933fcfe18"
+    },
+    {
+      "path": "report/generated/discounted_intervals.csv",
+      "sha256": "e9c9ac7613566eb2339df5d8d8d78e6b4f4cb50057557fe714516e7bd190e527"
+    },
+    {
+      "path": "report/generated/discounted_macros.tex",
+      "sha256": "399eb433fd7c64cc588ec6b34c4282f946eb44616894a7d29e85d942fd6d4915"
+    },
+    {
+      "path": "report/generated/metric_table.tex",
+      "sha256": "4a9867e9ceb902e80c1e8a21f420e276210e3096da764bc2211329b2b1c00024"
+    },
+    {
+      "path": "report/figures/benchmark_metrics.pdf",
+      "sha256": "ee451e5d11863ad32ebb8f0cf03fc972fadf8db485a3dcf22f8646afe8315704"
+    },
+    {
+      "path": "report/figures/benchmark_metrics.png",
+      "sha256": "d846335d0ba6b23d5074a71a60af977a4991e50a79d2d19141152cc9a3a0c222"
+    }
+  ],
+  "provenance_self_hash": "Excluded to avoid a circular hash; all other generated assets are hashed.",
+  "versions": {
+    "numpy": "2.4.4",
+    "matplotlib": "3.10.9"
+  },
+  "interpretation": "G is the truncated discounted rollout metric under each evaluated policy. It is not an exact critic value: the trained critic target samples continuation actions from Original FQL, whereas Hybrid policies rerank at each step; offline rewards/masks are relabeled from stored current qpos, whereas evaluation rewards follow the transition; offline success masks and evaluation TimeLimit truncations also differ. Matching gamma alone does not identify metric alignment or critic error as the cause of any performance change.",
+  "scope": "Report-only reconstruction from existing 1200 episode records; no new training, rollout, or trajectory replay."
+}

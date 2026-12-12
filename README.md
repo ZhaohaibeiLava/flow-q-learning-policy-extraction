@@ -1,6 +1,16 @@
 # flow-q-learning-policy-extraction
 Shared experiments on Flow Q-Learning and policy extraction.
 
+## Hybrid FQL final report
+
+The December 11 report studies post-training selection from a frozen FQL actor: how do candidate count and critic aggregation change return, success, and latency, and do conclusions depend on the return definition? One earlier coverage and ranking control supplies supporting context. The report retains the unchanged NeurIPS preprint format, a five-page body limit, and separate references.
+
+- [Report PDF](output/pdf/Stats219_Final_Report.pdf)
+- [LaTeX source](report/main.tex) and [self-contained Overleaf package](output/Stats219_Final_Report_Overleaf.zip)
+- [Build instructions, evidence sources, and interpretation limits](report/README.md)
+
+The benchmark remains a one-task, one-training-seed case study. Small searches improve return point estimates without improving success. Larger searches reduce success, but discounted-return point estimates remain above baseline. All direct same-K min-Q versus mean-Q intervals include zero for both returns and success. Lin et al. (2026) already study RL-trained-actor reranking and candidate-budget tradeoffs; the contribution here is the paired frozen-FQL deployment analysis with explicit metrics. The scalar control does not identify the cause of Cube outcomes.
+
 ## Stats 219 · Critic robustness and Hybrid FQL
 
 This project first compares how FQL and IFQL respond to critic errors in a controlled single-step setting. It then evaluates Original FQL, Hybrid FQL (mean Q), and Conservative Hybrid FQL (min Q) on OGBench Cube Single Task 5. All multi-step policies share one Original FQL checkpoint. Best-of-K selection is applied only at inference time.
@@ -12,9 +22,11 @@ This project first compares how FQL and IFQL respond to critic errors in a contr
 
 ## Final report handoff
 
-Start with the [report outline](REPORT_OUTLINE.md) for the narrative and definitions of the two Hybrid variants. Use the seed-level and episode-level CSV files, paired intervals, and PDF figures listed in [experimental results](EXPERIMENT_RESULTS.md) to write the results section. [Project status](PROJECT_STATUS.md) records the evidence limits and remaining work. Part A intervals use 20 independent seeds. Part B intervals use 100 paired evaluation episodes from a fixed seed 0 checkpoint. Seed 1 training is pending. Q-normalization is deferred.
+Start with the [report](report/README.md) and [outline](REPORT_OUTLINE.md) for the current narrative and metric definitions. The [discounted analysis builder](report/build_discounted_assets.py) reconstructs finite-episode discounted return from the same 1,200 records; it runs no training or rollouts. Its [12 metric rows](report/generated/discounted_metrics.csv), [18 additional paired intervals](report/generated/discounted_intervals.csv), and [provenance](report/generated/discounted_provenance.json) support the current table and three-panel figure. Matching the critic's discount does not make this sum an exact critic-value estimate because continuation and timeout conventions differ.
 
-The committed statistics and figures are ready for report writing. To retrain or reevaluate the policies, obtain the dependencies and data below and generate the required checkpoints. Fetch the official FQL source separately and retain its [MIT license](https://github.com/seohongpark/fql/blob/e8cd16eb490332924dfa2492097219f181765933/LICENSE).
+The main benchmark intervals use 100 paired evaluation episodes per setting from the fixed seed 0 checkpoint. The supporting coverage/ranking control uses 20 independent seeds. [Experimental results](EXPERIMENT_RESULTS.md) and [project status](PROJECT_STATUS.md) retain the broader experiment history and remaining work. Older mechanism assets and the former benchmark table and figure remain local historical files outside the current compilation bundle. The preceding delivery is in [the discounted-analysis archive](output/archive/2026-12-11-before-discounted-analysis/). Seed 1 training is pending; Q-normalization is deferred.
+
+The report is rebuilt from existing statistics and figures. Run `build_benchmark_assets.py` before `build_discounted_assets.py`; full build and validation commands are in [report/README.md](report/README.md). Retraining or reevaluating policies requires the dependencies, data, and checkpoints described below. Fetch the official FQL source separately and retain its [MIT license](https://github.com/seohongpark/fql/blob/e8cd16eb490332924dfa2492097219f181765933/LICENSE).
 
 ## Repository structure
 

@@ -1,40 +1,74 @@
-# Final Report 大纲
+# Hybrid FQL final report outline
 
-暂定题目 **Hybrid Flow Q-Learning: Critic Robustness and Inference-Time Candidate Selection**
+Title: **Hybrid Flow Q-Learning: Inference-Time Selection from a Trained Actor**
+
+The manuscript follows Lezhi's frozen-checkpoint Hybrid FQL experiments and makes metric-dependent conclusions explicit. One earlier coverage and ranking control supplies supporting context.
+
+## Research question
+
+How do candidate count and critic aggregation change return, success, and latency at a fixed FQL checkpoint, and do the conclusions depend on the return definition?
+
+## Contributions and scope
+
+1. A frozen-checkpoint deployment comparison of Original FQL, mean-Q Hybrid FQL, and min-Q Conservative Hybrid FQL. All variants share the actor and critics; K=1 calls the original sampler.
+2. A paired sweep that separates undiscounted return, reconstructed discounted episodic return, success, latency, and evaluation uncertainty.
+3. Supporting coverage and ranking diagnostics that motivate search risks and delimit the interpretation of benchmark results.
+
+Generic best-of-K search and minimum-of-two-critics scoring are established ideas. Lin et al. (2026) already study reranking of an RL-trained FM-IQL actor, candidate budgets, and cost. The contribution is a paired frozen-FQL deployment study with explicit metric definitions and evidence limits, not a new generic algorithm or a novelty claim based on Q-trained proposals.
 
 ## 1. Introduction
 
-从性能、鲁棒性和推理开销的取舍切入。提出两个问题。第一，critic 误差会怎样影响训练阶段的 Q 梯度和推理阶段的候选排序。第二，能否用 FQL 训练后的一步 actor 加少量搜索改善多步控制，以及 min Q 是否能缓解大 K 的退化。
+Explain FQL's one-step, Q-trained actor. Motivate post-training candidate selection without assuming incomplete actor optimization. State the metric-dependent research question and contributions. Distinguish actor-generated Hybrid proposals from IFQL's behavior-flow proposals while acknowledging Lin et al.'s RL-trained-actor reranking ablation.
 
-## 2. Background
+## 2. Hybrid Flow Q-Learning
 
-说明官方 FQL 的 BC flow、一步 actor 与 critic，以及 IFQL 用 BC flow 生成候选后排序的机制。明确 Part A 是解析单步对照，Part B 使用官方 JAX FQL。解释 α 与 N 的角色，与 Hybrid 的 K 分开使用。
+Show standard FQL training once, followed by frozen-weight deployment. Generate K candidate actions from the one-step actor. Rank by either the mean or minimum of the online critics.
 
-## 3. Controlled Critic Robustness
+Explain the exact identity: min Q equals mean Q minus half the absolute critic disagreement. This is not calibrated uncertainty or a guaranteed bound on true value.
 
-- **设计**。共享行为数据和评估潜变量，介绍准确 critic、局部高估、平滑误差和 20 个配对训练种子。
-- **回报与机制**。同时报告绝对回报和相对自身基线的降幅。用候选覆盖损失、排序损失解释局部误差下的突变，并保留平滑误差的异质性。
-- **敏感性**。α 增大时相对降幅缩小，基线回报也改变。N 增大改善候选覆盖，排序误差可能抵消收益。此处的 IFQL 使用 BC flow 候选，为多步 Hybrid 设计提供动机。
+Define K=1, nested candidate noise at a fixed state and key, and batched evaluation. Estimated-score monotonicity at one state does not imply monotonic trajectory performance.
 
-## 4. Proposed Methods
+## 3. Experimental protocol
 
-设 (s) 是当前状态，冻结的一步 actor 为 (pi_	heta)，两个在线 critic 为 (Q_1,Q_2)。对 (K>1)，以标准高斯噪声生成动作 (a_i=operatorname{clip}(pi_	heta(s,z_i),-1,1))，并执行 (a_{i^*})，其中 (i^*=argmax_{1le ile K} S(s,a_i))。
+Use Cube Single Task 5 and the final seed 0 checkpoint after 1M updates. Report the training configuration and six candidate counts. Use 100 paired episodes for each scoring rule and count.
 
-- **Hybrid FQL** 使用 (S(s,a)=(Q_1(s,a)+Q_2(s,a))/2)。
-- **Conservative Hybrid FQL** 使用 (S(s,a)=min{Q_1(s,a),Q_2(s,a)})。
+Define undiscounted return R, discounted episodic return G at gamma 0.99, success, paired bootstrap intervals, and warmed inference timing. The verified rewards imply R = S - L and G = -(1 - 0.99^(L-S)) / (1 - 0.99). Reconstruct G from all 1,200 existing episode records without new rollouts. It is a finite-episode metric, not an exact critic-value estimate because continuation-policy and timeout conventions differ.
 
-(K=1) 直接调用官方 `sample_actions`。第一个 latent 使用官方随机键，其余使用派生键，使较小 K 的候选序列是较大 K 的前缀。所有 K 与两种评分方式复用同一个 Original FQL checkpoint，评分规则只在推理时使用。 [策略实现](src/hybrid_fql.py) · [评估入口](scripts/evaluate_hybrid_fql.py)
+Separate evaluation seeds from training seeds. Use the paired K=1 baseline, not the periodic training-log average. Report pointwise intervals without multiplicity adjustment or held-out K selection.
 
-## 5. Multi-Step Benchmark
+## 4. Results
 
-- **协议**。使用 Cube Single Task 5。Original FQL 训练 1M 更新，固定 checkpoint 比较 K=1、2、4、8、16、32；每组 100 个配对 episodes。说明 Seed 0 已完成和 Seed 1 的状态，并区分训练日志的 50-episode 定期评估。
-- **回报与成功率**。先给描述性结果，随后给相同 K 的 min vs. mean 和两种策略相对 Original 的配对区间。突出小 K 回报点估计、较大 K 的成功率退化与 min Q 的不确定缓解幅度。
-- **推理开销**。给出预热后单动作延迟、return–latency 图与评估轮换协议。分开报告受控批量计时和多步单动作计时。不同评分方式的计时来自独立运行。
+Present the nine-column all-K table: K plus mean-Q and min-Q values for R, G, success, and latency. The three-panel paired-difference figure separates R, G, and success.
 
-## 6. Discussion
+- Small K: both K=2 R point estimates exceed the baseline. Only min-Q K=2 has an unadjusted pointwise R interval above zero. Success is 84%, compared with the baseline's 85%.
+- Large K: success declines. Both K=32 R point estimates fall below baseline, with intervals containing zero. Success loss does not automatically establish discounted-return loss or critic-error exploitation.
+- Return definitions: every tested K greater than one has a higher G point estimate than baseline. Min-Q G peaks at K=4, while R peaks at K=2. These descriptive grid maxima do not establish an optimal budget; averages do not isolate completion-speed effects because the successful episode sets differ.
+- Scoring rule: min-Q point estimates exceed mean Q for both returns at K greater than one, but all direct same-K intervals for R, G, and success include zero.
+- Cost: report mean policy latency. Small searches incur an initial scoring cost; latency grows less than proportionally with K under the measured batching protocol.
 
-讨论候选覆盖和 critic 评分之间的取舍。Part A 的解析误差证据能解释为何新增候选可能带来排序问题，Part B 的回报和成功率支持这一动机，当前证据没有识别多步退化的具体因果机制。说明单任务、训练种子有限、bootstrap 层级与多重比较限制。Q-normalization 和真实环境额外 critic 扰动留在范围说明，不列为完成的消融。
+Do not claim a generally optimal K or attribute Cube degradation to critic error without additional diagnostics.
 
-## 7. Conclusion
+## 5. Supporting coverage and ranking control
 
-总结固定 checkpoint 下观察到的小 K 收益和大 K 成功率风险。跨训练种子完成前，用 seed-conditional 的措辞。定稿的表格、置信区间、图和数据路径取自 [EXPERIMENT_RESULTS.md](EXPERIMENT_RESULTS.md)，范围和剩余事项取自 [PROJECT_STATUS.md](PROJECT_STATUS.md)。
+Keep this section secondary and compact. Use N for behavior-flow candidate count, distinct from Hybrid K.
+
+The 20-seed local-overestimation table shows lower coverage loss but higher ranking loss as N increases. These are descriptive countwise means.
+
+Explain the coverage/ranking decomposition using known true values and a fixed analytic critic. The control neither tests twin-critic aggregation nor identifies a mechanism along Cube trajectories. Older penalty, landscape, and fitted-critic assets remain historical and are omitted from the current manuscript and compilation bundle.
+
+## 6. Discussion and conclusion
+
+Answer the main question conditionally: small searches improve return point estimates without increasing success; larger searches reduce success and increase cost, while discounted returns show a different pattern. Candidate budgets must be evaluated against explicit objectives. Conservative scoring remains inconclusive.
+
+State the principal limits: one task, one training seed, unadjusted exploratory comparisons, no held-out K selection, continuation-policy and timeout differences from the critic target, and no trajectory-level true-value or critic-calibration diagnostics. No same-checkpoint actor-versus-behavior-flow ablation establishes an advantage over behavior proposals or complete IFQL.
+
+Future seeds, tasks, and mechanism diagnostics are proposed work, not completed experiments.
+
+## Artifacts and sources
+
+- Manuscript and build guide: [report/main.tex](report/main.tex), [report/README.md](report/README.md)
+- PDF and compilation ZIP: [output/pdf/Stats219_Final_Report.pdf](output/pdf/Stats219_Final_Report.pdf), [output/Stats219_Final_Report_Overleaf.zip](output/Stats219_Final_Report_Overleaf.zip)
+- Benchmark implementation: [src/hybrid_fql.py](src/hybrid_fql.py), [scripts/evaluate_hybrid_fql.py](scripts/evaluate_hybrid_fql.py)
+- Results and scope: [EXPERIMENT_RESULTS.md](EXPERIMENT_RESULTS.md), [PROJECT_STATUS.md](PROJECT_STATUS.md)
+- Discounted analysis: [builder](report/build_discounted_assets.py), [metrics](report/generated/discounted_metrics.csv), [paired intervals](report/generated/discounted_intervals.csv), [provenance](report/generated/discounted_provenance.json)
+- Previous delivered report: [discounted-analysis archive](output/archive/2026-12-11-before-discounted-analysis/)

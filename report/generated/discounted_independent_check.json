@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-11",
+  "algorithm": "Explicit per-episode geometric reward sums independently checked against closed-form reconstruction",
+  "episode_rows_checked": 1200,
+  "mean_and_std_rows_checked": 12,
+  "paired_interval_rows_checked": 18,
+  "resamples": 10000,
+  "bootstrap_seed": 2026,
+  "gamma": 0.99,
+  "all_checks": "passed",
+  "new_training_updates": 0,
+  "new_rollouts": 0,
+  "source_sha256": {
+    "outputs/results/hybrid_fql_cube_task5_seed0_1m/per_episode.csv": "05efc289a6f4ce357c544b94b5deb02c04f0ba5676f72e266d14827f9f091f61",
+    "outputs/results/conservative_hybrid_fql_cube_task5_seed0_1m/per_episode.csv": "fbdecbbe4accab78b74816b863c9522bf072a24793b3708b756b694887ad06e0"
+  },
+  "checked_asset_sha256": {
+    "report/generated/discounted_metrics.csv": "d7144761f7fb5117d35f83d88a5a8192cea4bf2e97e6615ca06462d933fcfe18",
+    "report/generated/discounted_intervals.csv": "e9c9ac7613566eb2339df5d8d8d78e6b4f4cb50057557fe714516e7bd190e527"
+  }
+}

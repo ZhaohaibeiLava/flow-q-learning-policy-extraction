@@ -1,4 +1,10 @@
-# 项目状态与本地审计 · 2026-12-09
+# 项目状态与本地审计
+
+## 2026-12-11 report update
+
+The final report studies metric-dependent post-training selection from Lezhi's frozen FQL checkpoint. It separates undiscounted return, reconstructed discounted episodic return, success, and latency. Small-search return point gains do not establish success gains; larger-K success losses do not automatically establish discounted-return losses. All direct same-K mean-Q versus min-Q performance intervals include zero. Lin et al. (2026) already study RL-trained-actor reranking and candidate-budget tradeoffs, so Q-trained proposals are not a novelty basis. The report retains the unmodified NeurIPS preprint style, a five-page body limit, and separate references.
+
+The new analysis reconstructs finite-episode discounted return from the existing 1,200 records, producing 12 metric rows and 18 additional paired intervals without new training or rollouts. It uses the critic's discount but is not an exact critic-value estimate because continuation-policy and timeout conventions differ. The current manuscript retains only the supporting coverage/ranking control; older penalty, landscape, and fitted-critic assets remain historical. See [report/README.md](report/README.md) for rebuild commands, current assets, and validation. The preceding delivery is archived under `output/archive/2026-12-11-before-discounted-analysis/`. The local audit below records the December 9 experiment workspace and remains historical.
 
 ## 当前研究范围
 
@@ -14,9 +20,9 @@
 | 已验证 · 受控实验 | 局部高估在较强扰动时造成 IFQL 排序损失陡增。FQL/IFQL 的绝对回报和相对各自基线的降幅可给出不同排序。α 与 N 的完整网格已完成。 |
 | 已验证 · 实现 | K=1 直接调用官方策略，两次正式评估的 100 个 K=1 回报与成功标记一致。所有对照复用最终 checkpoint。 |
 | 初步证据 · Seed 0 | Mean-Q K=2 提高回报点估计，区间含零。Min-Q K=2 相对 Original 的逐点回报区间高于零。较大 K 降低成功率；min Q 相比同 K mean Q 的点估计回升，但直接对照区间含零。 |
-| 待验证 · P0 | 完成 Final Report 初稿，区分单步 20 个独立训练种子与多步 100 个评估 episode 的不确定性。 |
+| 已完成 · Report | Hybrid FQL 主线报告已重写。区分受控实验独立种子与固定多步 checkpoint 的评估 episode，不把 episode-bootstrap 当作训练种子间的不确定性。 |
 | 待验证 · P0 | 获授权后训练 Seed 1，用相同配置和评估协议检查关键对照的方向是否重复。Seed 1 策略评估沿用固定 checkpoint，不将两次训练的 episodes 合并为独立训练种子。 |
-| 已移出范围 | Q-Normalization、多任务扩展、真实环境 critic perturbation。原解析实验的 learned critic 扩展未执行。 |
+| 已移出范围 | Q-Normalization、多任务扩展、真实环境 critic perturbation。本实验工作区未执行 learned critic 扩展；报告引用的拟合 critic 对照来自单独的前期受控研究仓库。 |
 
 ## 项目审计与归档
 

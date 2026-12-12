@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-11",
+  "kind": "Explanatory schematic, not a measured experiment result.",
+  "experimental_values_embedded": false,
+  "training_updates_run": 0,
+  "source": {
+    "path": "src/hybrid_fql.py",
+    "sha256": "bf34eed34495224816811f5331c790d83fd2eb4e8e69c9a5ab178f01a52540ce"
+  },
+  "training_entry_point": {
+    "path": "scripts/train_original_fql.py",
+    "sha256": "fabebdd92ffce9e8d8d2ab4b0e5d4f8edddcc29ec01714dd6567db1fe61115f8"
+  },
+  "official_upstream_commit": "e8cd16eb490332924dfa2492097219f181765933",
+  "builder_sha256": "eca1f3bac73683879a36068a29c2e7a290081df7eac02e6d30b8f6c511310c88",
+  "figure_inches": [
+    5.5,
+    1.85
+  ],
+  "notes": [
+    "Training is the existing official FQL run; no Hybrid retraining is introduced.",
+    "The actor and both critics use one frozen checkpoint during evaluation.",
+    "For K>1, actions come from the one-step actor, not the behavior flow.",
+    "Mean-Q and min-Q reductions score the same actor-generated candidates.",
+    "K=1 directly calls the official actor sampler and bypasses critic scoring.",
+    "Only one selected action is executed before the environment changes state."
+  ],
+  "outputs": {
+    "hybrid_schematic.pdf": "50c393cc91ba19dfd8849e6bc40b695760d8e5b68b19b83f00335fc485afa753",
+    "hybrid_schematic.png": "ead4a67cd9faa2218ceafc2275b2709474c5a5c863dd61362394bbb4e4c71792"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-11",
+  "body_pages": 5,
+  "reference_pages": 1,
+  "references_start_page": 6,
+  "template_sha256": "67a960f35da6fecb5a0ce0202fa400459f4c8bb6c294f1a3fdd82fbbd39244c2",
+  "pdf_sha256": "1e3c7288e30191c9ef9685946c0010e7c12d299be0323e163a6ede4feb8cbb99",
+  "citation_keys": [
+    "doro2020",
+    "fujimoto2018",
+    "hansen2023idql",
+    "lin2026decoupling",
+    "ogbench2025",
+    "park2024bottleneck",
+    "park2025fql"
+  ],
+  "unresolved_references": false,
+  "overfull_boxes": false,
+  "body_font_and_margins_unchanged": true,
+  "official_preprint_notice": true,
+  "bold_limited_to_template_structural_headings": true,
+  "normal_size_table_captions_and_text": true,
+  "continuous_body_with_separate_references": true,
+  "all_figures_and_tables_referenced_in_body": true,
+  "all_pdf_fonts_embedded": true,
+  "type3_fonts": false,
+  "mainline": "Metric-dependent effects of inference-time selection from a frozen FQL actor",
+  "performance_metrics": [
+    "undiscounted return",
+    "discounted episodic return",
+    "success"
+  ],
+  "controlled_study_role": "Compact supporting coverage and ranking control",
+  "controlled_motivation_seed_rows_checked": 60,
+  "controlled_motivation_interval_rows_checked": 9,
+  "benchmark_episode_records_checked": 1200,
+  "benchmark_metric_rows_checked": 12,
+  "benchmark_comparison_intervals_checked": 36,
+  "discounted_episode_records_checked": 1200,
+  "discounted_metric_rows_independently_checked": 12,
+  "discounted_intervals_independently_checked": 18,
+  "discounted_asset_hashes_match_provenance": true,
+  "discounted_return_not_equated_with_critic_value": true,
+  "existing_rl_trained_actor_reranking_acknowledged": true,
+  "training_updates_run_for_report": 0,
+  "new_rollouts_run_for_report": 0,
+  "inputs": {
+    "figures/benchmark_metrics.pdf": "ee451e5d11863ad32ebb8f0cf03fc972fadf8db485a3dcf22f8646afe8315704",
+    "figures/hybrid_schematic.pdf": "50c393cc91ba19dfd8849e6bc40b695760d8e5b68b19b83f00335fc485afa753",
+    "generated/benchmark_macros.tex": "4aef0bed3d14b971ef4da9ebccf90273dbd315eb4eb3f15af47378f43ea21a2a",
+    "generated/discounted_macros.tex": "399eb433fd7c64cc588ec6b34c4282f946eb44616894a7d29e85d942fd6d4915",
+    "generated/metric_table.tex": "4a9867e9ceb902e80c1e8a21f420e276210e3096da764bc2211329b2b1c00024",
+    "generated/motivation_macros.tex": "95837e5527cfcc3155717b4b9aefd0df0805f1811f370c30828adf77c9678c24",
+    "generated/motivation_table.tex": "83c4bdaad384c5eef53fafad28f6b2a2fc5c37cb63b1ea2f3ea9513d50313630",
+    "main.tex": "7953e72b66cedb471199c8011ea97b989e4e932ee8e4e0d7423a60e27a92ae10",
+    "neurips_2025.sty": "67a960f35da6fecb5a0ce0202fa400459f4c8bb6c294f1a3fdd82fbbd39244c2",
+    "references.tex": "c7d0c5099a23387a57e7ec2cdde16c3602e367fae2b6c6c5809153a6491f8c75"
+  },
+  "visual_review": {
+    "date": "2026-12-11",
+    "pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "resolution_dpi": 125,
+    "no_overlap_or_clipping": true,
+    "all_figure_and_table_text_legible": true,
+    "contribution_paragraph_and_results_paragraphs_not_split_by_floats": true,
+    "normal_size_table_text_and_captions": true,
+    "rendered_page_sha256": {
+      "page-1.png": "5f9636f155ff177883ca220c78416ce41b4530fd49b42a1356868b14fc96d2a7",
+      "page-2.png": "343c6e463517dc39c699ced47d9b1073e85d62f6dda239a232926ed7fe384106",
+      "page-3.png": "68bcc666479f5f779fef837a95ecff80864cd76e7d48cbfbea33d4219faccf3b",
+      "page-4.png": "bfb35556c74f7fe27c6ec997e15cf72870c42dd44bada50c9f5514661e5b4db3",
+      "page-5.png": "90d19617904b48a767a616c64b00e544d309d1bb872939d41c854bbeac9cb130",
+      "page-6.png": "b1751caeef9baddf46b6002e98fc6fcba745c478cc8d13834678d50733fe358c"
+    }
+  },
+  "independent_content_review": {
+    "metric_reconstruction_and_critic_target_distinction": "passed",
+    "rq_contribution_and_result_alignment": "passed",
+    "existing_rl_trained_actor_reranking_acknowledged": "passed",
+    "all_direct_scorer_intervals_interpreted_correctly": "passed",
+    "compact_control_not_presented_as_cube_causal_explanation": "passed"
+  },
+  "isolated_overleaf_compile": {
+    "passed": true,
+    "compiler": "pdfLaTeX via latexmk",
+    "pages": 6,
+    "references_start_page": 6,
+    "text_matches_primary": true,
+    "all_compilation_input_hashes_match": true
+  }
+}

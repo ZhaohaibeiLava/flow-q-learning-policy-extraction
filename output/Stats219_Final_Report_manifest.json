@@ -1,0 +1,90 @@
+{
+  "pdf_sha256": "1e3c7288e30191c9ef9685946c0010e7c12d299be0323e163a6ede4feb8cbb99",
+  "overleaf_sha256": "05f2cbde2ea1ec64028b8aa8ee49088635ba8d7fc0d7c1c7059d1318ec3d4e23",
+  "files": [
+    {
+      "path": "main.tex",
+      "sha256": "7953e72b66cedb471199c8011ea97b989e4e932ee8e4e0d7423a60e27a92ae10"
+    },
+    {
+      "path": "references.tex",
+      "sha256": "c7d0c5099a23387a57e7ec2cdde16c3602e367fae2b6c6c5809153a6491f8c75"
+    },
+    {
+      "path": "neurips_2025.sty",
+      "sha256": "67a960f35da6fecb5a0ce0202fa400459f4c8bb6c294f1a3fdd82fbbd39244c2"
+    },
+    {
+      "path": "README.md",
+      "sha256": "953a47e4d5e2f87b751e958a6904e53e39f9e34a1eaeaf6af76d29d3404fe206"
+    },
+    {
+      "path": "generated/benchmark_macros.tex",
+      "sha256": "4aef0bed3d14b971ef4da9ebccf90273dbd315eb4eb3f15af47378f43ea21a2a"
+    },
+    {
+      "path": "generated/benchmark_provenance.json",
+      "sha256": "0aa6318ee970f62de884816a33545e6b64c363d2a67682ba55f534075c8d5b84"
+    },
+    {
+      "path": "generated/discounted_macros.tex",
+      "sha256": "399eb433fd7c64cc588ec6b34c4282f946eb44616894a7d29e85d942fd6d4915"
+    },
+    {
+      "path": "generated/metric_table.tex",
+      "sha256": "4a9867e9ceb902e80c1e8a21f420e276210e3096da764bc2211329b2b1c00024"
+    },
+    {
+      "path": "generated/discounted_metrics.csv",
+      "sha256": "d7144761f7fb5117d35f83d88a5a8192cea4bf2e97e6615ca06462d933fcfe18"
+    },
+    {
+      "path": "generated/discounted_intervals.csv",
+      "sha256": "e9c9ac7613566eb2339df5d8d8d78e6b4f4cb50057557fe714516e7bd190e527"
+    },
+    {
+      "path": "generated/discounted_provenance.json",
+      "sha256": "fae3c7880aa07985c24f76ed3ee7753b7f53556ac693e13edf2b78cb6867ddc9"
+    },
+    {
+      "path": "generated/discounted_independent_check.json",
+      "sha256": "e92c4bb430bbcf0e3b95f81536eec10ead1e6650cce5969524644882f7455833"
+    },
+    {
+      "path": "generated/motivation_macros.tex",
+      "sha256": "95837e5527cfcc3155717b4b9aefd0df0805f1811f370c30828adf77c9678c24"
+    },
+    {
+      "path": "generated/motivation_table.tex",
+      "sha256": "83c4bdaad384c5eef53fafad28f6b2a2fc5c37cb63b1ea2f3ea9513d50313630"
+    },
+    {
+      "path": "generated/motivation_provenance.json",
+      "sha256": "bb5ad1187d22d8206c4021199db7cdd64041ca288ffe12b938d54809b1ac6d8c"
+    },
+    {
+      "path": "generated/hybrid_schematic_provenance.json",
+      "sha256": "ae0eb9cd438e852bdcb307e75de25a298753b39d171dc9dce0108039837f1345"
+    },
+    {
+      "path": "generated/reference_verification.json",
+      "sha256": "453447cb964fb95bccd685519e586940590cc60c927c26f4fe8ceb6d14628266"
+    },
+    {
+      "path": "generated/integrated_validation.json",
+      "sha256": "c0d6fe00af78f1153dd8fbd1ed4935c86f58b57745c0ff05e3d5154c0bd64bd4"
+    },
+    {
+      "path": "generated/neurips_format_review.json",
+      "sha256": "c2eea6733ba71a66dae77bf63f2826a158f52af965726ca33cb4043dc69818d0"
+    },
+    {
+      "path": "figures/hybrid_schematic.pdf",
+      "sha256": "50c393cc91ba19dfd8849e6bc40b695760d8e5b68b19b83f00335fc485afa753"
+    },
+    {
+      "path": "figures/benchmark_metrics.pdf",
+      "sha256": "ee451e5d11863ad32ebb8f0cf03fc972fadf8db485a3dcf22f8646afe8315704"
+    }
+  ]
+}

@@ -206,3 +206,41 @@ conda run -n stats-219 python -m scripts.train_original_fql --upstream outputs/u
 
 - Rewrote all README prose, headings, navigation labels, and table descriptions in English. Preserved the experimental scope, shell commands, dependency versions, file paths, and outbound link destinations. Updated inbound README section links to match the English headings.
 - Checked that the README contains no Chinese text and that all fenced shell commands and outbound link destinations match the previous version.
+
+## 2026-12-11 Integrated final report
+
+- Rewrote the English final report around extraction constraints, local optimization, and task performance. Integrated the audited objective-aligned controls, distance sweep, local geometry study A, fitted-critic study C, and Lezhi's Cube Task 5 benchmark.
+- Preserved the official NeurIPS preprint style. The body has five pages; seven verified references occupy a separate page. Added two report-sized figures and retained the factorial and benchmark tables.
+- Rechecked 49 controlled estimates, 12 factorial cells, threshold predictions and switching brackets. The benchmark asset builder independently recomputed 1,200 episode records, 12 metric rows and 36 comparison intervals. No training was run for the rewrite.
+- Documented the scalar versus multidimensional distillation normalization, behavior-flow versus actor proposals, paired sampling units, single-training-seed scope, and the distinction between discounted critic values and undiscounted performance metrics.
+- Source, build instructions, provenance, PDF, and Overleaf package are under `report/` and `output/`. Final compilation and layout checks are recorded in `report/generated/integrated_validation.json`.
+
+## 2026-12-11 NeurIPS format and wording review
+
+- Checked the official NeurIPS 2025 archive and two published NeurIPS papers. The existing style file matches the official file byte for byte.
+- Restored the default preprint notice and template author layout. Removed manual font reductions from tables and captions, full-sentence bold emphasis, and page breaks before individual body sections.
+- Revised lecture-style labels into short academic headings. Defined the teacher subgroup and ranking loss, explained the landscape intervention, added references to every table and figure, standardized leading zeros, and renamed figure panels (a)/(b).
+- Preserved all numerical results and evidence limits. The previous PDF and Overleaf package remain archived under `output/archive/2026-12-11-before-neurips-review/`. Formatting evidence and final checks are saved with the report sources.
+
+## 2026-12-11 Hybrid FQL mainline rewrite
+
+- Rewrote the title, abstract, research question, contributions, methods, results, and discussion around Lezhi's Hybrid FQL deployment experiments. Earlier scalar controls now provide supporting motivation and mechanism context.
+- Added a verified training/inference schematic and a compact behavior-flow candidate-count table. Checked 60 controlled seed-level rows and independently recomputed nine interval rows. Benchmark estimates and statistical claims received a separate consistency review.
+- Distinguished actor-generated proposals from behavior-flow proposals, mean-Q from min-Q scoring, return from success, and within-checkpoint evaluation uncertainty from training-seed uncertainty. The report does not attribute Cube degradation to critic error or claim a reliable direct min-Q advantage.
+- Preserved the unmodified NeurIPS 2025 preprint style. The final PDF has five body pages and one reference page, with all six pages rendered and visually inspected. The self-contained Overleaf ZIP compiled independently with matching text and compilation-input hashes. No new training or evaluation was run.
+- Updated the report guide, outline, repository README, project status, validation record, PDF, and compilation ZIP. The preceding report remains in `output/archive/2026-12-11-before-hybrid-mainline/`. No GitHub push was performed for this rewrite.
+
+## 2026-12-11 Metric-dependent report revision
+
+- Reframed the research question and contributions around candidate count, critic aggregation, and metric-dependent deployment tradeoffs. The introduction no longer attributes stochastic actor outputs to incomplete optimization.
+- Added discounted episodic return reconstructed from the existing episode lengths and success flags. The new builder verifies all 1,200 reward identities and produces 12 means and 18 paired intervals. A separate explicit geometric reward-sum calculation independently matches every new mean, standard deviation, and paired interval.
+- Expanded the main table to both return definitions, success, and latency; replaced the two-panel benchmark plot with three paired-difference panels. All direct mean-Q versus min-Q intervals include zero across the three performance metrics. Discounted rollout return is explicitly separated from critic target values, continuation policies, reward timing, and timeout bootstrapping.
+- Corrected the related-work positioning to acknowledge Lin et al.'s RL-trained actor reranking experiment. Compressed the controlled section to the behavior-flow coverage and ranking example, without claiming a Cube failure mechanism or an advantage over behavior-flow proposals.
+- Preserved the official unmodified NeurIPS preprint style. The final document has five body pages and one reference page. All six pages were rendered and visually checked; fonts are embedded, citations resolve, and no overflow remains. The extracted 21-file Overleaf package compiled independently with identical text and compilation-input hashes. Final PDF and package hashes match the export manifest.
+- Updated the LaTeX, PDF, Overleaf ZIP, analysis assets, report guide, outline, README, project status, reference checks, and validation records. Archived the preceding version under `output/archive/2026-12-11-before-discounted-analysis/`. No new training, environment rollouts, or GitHub push was performed.
+
+## 2026-12-11 Discounted-analysis publication
+
+- Prepared the current analysis builder, 12 discounted means, 18 paired intervals, figures, provenance and independent checks for the shared repository, together with the corresponding LaTeX, PDF, Overleaf package, and project documentation.
+- Verified that all raw inputs required by the active builders are already tracked. Added explicit final-export exceptions and excluded local LaTeX intermediates, duplicate PDFs, and obsolete report assets from publication. Removed a stale temporary build path from the published validation metadata and refreshed the package hashes.
+- The existing 1,200 episode records and original model-training code are unchanged. This publication introduces no training or environment rollout.

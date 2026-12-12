@@ -1,0 +1,127 @@
+{
+  "verified_on": "2026-12-11",
+  "basis": "Primary author, publisher, or conference pages. No direct quotations are stored.",
+  "references": [
+    {
+      "key": "doro2020",
+      "year": 2020,
+      "venue": "Advances in Neural Information Processing Systems 33",
+      "sources": [
+        "https://arxiv.org/abs/2004.14309",
+        "https://papers.nips.cc/paper_files/paper/2020/file/03255088ed63354a54e0e5ed957e9008-Paper.pdf"
+      ],
+      "supported_claims": [
+        "Actor-critic policy improvement uses action gradients; value-prediction accuracy and action-gradient utility are distinct."
+      ],
+      "limits": "Does not establish a general ordering of FQL and IFQL."
+    },
+    {
+      "key": "fujimoto2018",
+      "year": 2018,
+      "venue": "ICML, PMLR 80:1587-1596",
+      "sources": [
+        "https://proceedings.mlr.press/v80/fujimoto18a.html"
+      ],
+      "supported_claims": [
+        "Function approximation errors can induce overestimation and suboptimal policies.",
+        "Taking the minimum of two critics is an established device for limiting overestimation."
+      ],
+      "limits": "TD3's learning mechanism gives no performance guarantee for the project's min-Q inference rule."
+    },
+    {
+      "key": "hansen2023idql",
+      "year": 2023,
+      "venue": "arXiv preprint 2304.10573",
+      "sources": [
+        "https://arxiv.org/abs/2304.10573"
+      ],
+      "supported_claims": [
+        "Generative behavior models can supply action proposals for critic-based policy extraction."
+      ],
+      "limits": "IDQL uses critic-derived weights and importance sampling of diffusion proposals. Do not equate its general procedure with deterministic best-of-N argmax."
+    },
+    {
+      "key": "lin2026decoupling",
+      "year": 2026,
+      "venue": "arXiv preprint 2608.20909",
+      "sources": [
+        "https://arxiv.org/abs/2608.20909v1",
+        "https://arxiv.org/html/2608.20909v1#S5.SS3",
+        "https://arxiv.org/html/2608.20909v1#S5.SS4"
+      ],
+      "supported_claims": [
+        "Prior work improves policies at inference time by reranking actor-generated proposals with a learned critic.",
+        "Section 5.3, Table 2 includes Coupled + Reranking with an RL-trained FM-IQL actor at candidate budgets N = 1, 2, 4, 8, 16, and 32; reranking an RL-trained actor is therefore already studied.",
+        "Section 5.4 studies nonmonotonic performance across candidate budgets and reports inference cost on Cube-Double."
+      ],
+      "limits": "The main method uses a behavior-cloned actor, but the coupled FM-IQL ablation also reranks an RL-trained actor. No direct FQL comparison is verified here. The present report contributes an empirical frozen-FQL deployment case with mean-Q and min-Q selection and explicit metric definitions, not the first general algorithm for trained-actor reranking. Table 2 peaks at N = 4 for Coupled + Reranking; the nearby prose instead says N = 8, so use the table or describe the trend without a peak-budget claim."
+    },
+    {
+      "key": "park2024bottleneck",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems 37",
+      "sources": [
+        "https://arxiv.org/abs/2406.09329",
+        "https://proceedings.neurips.cc/paper_files/paper/2024/file/8ffb4e3118280a66b192b6f06e0e2596-Paper-Conference.pdf"
+      ],
+      "supported_claims": [
+        "Policy extraction and generalization can limit offline RL performance separately from value learning."
+      ],
+      "limits": "Does not imply that additional extraction always improves true return."
+    },
+    {
+      "key": "park2025fql",
+      "year": 2025,
+      "citation_label": "2025a",
+      "venue": "ICML, PMLR 267:48104-48127",
+      "sources": [
+        "https://proceedings.mlr.press/v267/park25f.html",
+        "https://openreview.net/pdf?id=KVf2SFL1pi"
+      ],
+      "supported_claims": [
+        "FQL trains an expressive one-step policy with RL and a flow-matching behavior model.",
+        "The one-step policy avoids recursive differentiation through iterative generation and iterative test-time sampling."
+      ],
+      "limits": "Controlled FQL-style/IFQL-style rules do not constitute a complete-algorithm comparison."
+    },
+    {
+      "key": "ogbench2025",
+      "year": 2025,
+      "citation_label": "2025b",
+      "venue": "International Conference on Learning Representations",
+      "sources": [
+        "https://proceedings.iclr.cc/paper_files/paper/2025/hash/ecd92623ac899357312aaa8915853699-Abstract-Conference.html",
+        "https://arxiv.org/abs/2410.20092",
+        "https://github.com/seohongpark/ogbench"
+      ],
+      "supported_claims": [
+        "OGBench provides continuous-control environments and offline datasets, including state-based manipulation tasks and standard offline RL variants."
+      ],
+      "limits": "The project studies one task, not benchmark-wide performance. Conference year is 2025; the original arXiv submission was in 2024."
+    }
+  ],
+  "optional_verified_but_omitted": [
+    {
+      "key": "choi2026onestep",
+      "title": "Is One Step Enough for Offline Policy Improvement?",
+      "authors": [
+        "Soohyun Choi",
+        "Seonvin Cho",
+        "Songnam Hong"
+      ],
+      "year": 2026,
+      "sources": [
+        "https://arxiv.org/abs/2609.03842v2"
+      ],
+      "supported_claims": [
+        "Strong behavior anchoring can constrain improvement. Recentered improvement composition differs from simply increasing one extraction horizon."
+      ],
+      "reason": "Verified primary source, omitted to focus the bibliography at seven references."
+    }
+  ],
+  "citation_notes": [
+    "FQL and OGBench use distinct shortened author-year labels 2025a and 2025b.",
+    "No cited source establishes universal superiority of the min-Q Hybrid.",
+    "Lin et al. (2026) already study critic reranking of an RL-trained FM-IQL actor and candidate-budget tradeoffs. Do not claim novelty from RL-trained proposals or generic inference-time reranking."
+  ]
+}

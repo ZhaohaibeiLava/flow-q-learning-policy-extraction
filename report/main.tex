@@ -1,0 +1,158 @@
+\documentclass{article}
+\usepackage[preprint]{neurips_2025}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype,xcolor}
+\usepackage{placeins}
+\usepackage[colorlinks=true,citecolor=blue!55!black,urlcolor=blue!55!black,linkcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Hybrid Flow Q-Learning: Inference-Time Selection from a Trained Actor},pdfauthor={Haibei Zhao and Lezhi Li},pdfsubject={UCLA STATS 219 final project report}}
+\input{generated/benchmark_macros}
+\input{generated/discounted_macros}
+\input{generated/motivation_macros}
+\title{Hybrid Flow Q-Learning:\\Inference-Time Selection from a Trained Actor}
+\author{Haibei Zhao\\University of California, Los Angeles
+\And
+Lezhi Li\\University of California, Los Angeles}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Hybrid Flow Q-Learning ranks candidates from a trained stochastic FQL actor without retraining. We compare mean-Q and min-Q scoring at one frozen checkpoint on OGBench Cube Single Task 5. Small candidate sets increase return point estimates without improving success. Larger sets reduce success and increase latency, yet their discounted-return point estimates remain above baseline. Direct scoring-rule comparisons are inconclusive. A scalar control illustrates coverage and ranking risks without identifying the benchmark mechanism. The contribution is a paired study of an existing reranking design that distinguishes return definitions, success, and cost.
+\end{abstract}
+
+\section{Introduction}
+
+Flow Q-Learning (FQL) uses an expressive behavior flow to train a fast, one-step stochastic actor \citep{park2025fql}. The actor receives critic guidance and distillation targets, then generates one action at deployment. Its regularized objective need not concentrate the action distribution on the highest critic values. Even after training, one random draw can miss higher-scoring actions that the actor can generate. This raises a deployment question: can the critic still help select among the actor's own outputs? The question concerns policy extraction, an established potential bottleneck in offline RL \citep{park2024bottleneck}; it does not assume that the actor was insufficiently optimized.
+
+We examine a simple intervention: freeze the trained actor and critics, draw several actions, and execute the highest-scoring candidate. We call this combination of learned extraction and inference-time selection Hybrid FQL. Its proposals come from the Q-trained one-step actor, rather than the behavior flow used by the IFQL baseline. Search changes the deployed action distribution while leaving training and model weights unchanged.
+
+Additional selection creates both opportunities and risks. More candidates can expose useful actions or attractive critic errors. Value and action-gradient errors are established concerns in actor-critic learning \citep{fujimoto2018,doro2020}. Evaluation objectives also matter: discounted reward, undiscounted reward, and success probability need not rank policies identically. Candidate generation and scoring add deployment cost.
+
+Our research question is how candidate count and critic aggregation change return, success, and latency at a fixed FQL checkpoint, and whether the conclusions depend on the return definition. We compare mean-Q and min-Q selection on a multi-step task. Earlier scalar controls supply motivation for ranking risks, rather than a causal explanation of the benchmark.
+
+\paragraph{Contributions.}
+Our paired evaluation finds higher return point estimates from small searches without a success gain, and lower success with greater inference cost from larger searches. Reconstructed discounted returns show that success loss need not imply discounted-return loss. Direct comparisons do not resolve a min-Q advantage for either return definition or success. These findings concern one task and one training seed. The controlled coverage and ranking analysis provides supporting context.
+
+\paragraph{Related work.}
+IDQL uses diffusion behavior proposals and critic-derived importance weights \citep{hansen2023idql}. More directly, \citet{lin2026decoupling} evaluate reranking of both behavior-trained proposals and an RL-trained FM-IQL actor. Their candidate-budget and cost studies overlap with our design. We apply this existing operation to frozen FQL and examine paired return definitions, success, scoring rules, and latency. Minimum-of-two-critics scoring is also established \citep{fujimoto2018}. We do not claim a new generic reranking principle or establish that FQL proposals outperform behavior-flow proposals.
+
+\section{Hybrid Flow Q-Learning}
+
+\paragraph{Training and deployment.}
+Standard FQL learns a behavior flow, a one-step actor $\mu_\omega$, and two critics $Q_1,Q_2$. The actor receives value gradients and behavior-flow distillation targets. Hybrid FQL leaves training unchanged and freezes all weights at the final checkpoint. The behavior flow is not used to generate deployment candidates. Figure~\ref{fig:hybrid} separates training from inference.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/hybrid_schematic.pdf}
+\caption{Hybrid FQL overview. (a) Standard FQL training learns the behavior flow, critics, and one-step actor. (b) Deployment reuses frozen weights. For $K>1$, actor-generated candidates are scored and one action is executed. $K=1$ uses the original sampler. The diagram illustrates the method, not measured results.}
+\label{fig:hybrid}
+\end{figure}
+
+\paragraph{Selection and scoring.}
+At state $s$, draw $z_i\sim\mathcal N(0,I)$ and generate $K$ actions:
+\begin{equation}
+a_i=\operatorname{clip}(\mu_\omega(s,z_i),-1,1),\qquad
+i^*=\arg\max_{1\leq i\leq K}S(s,a_i),\qquad a=a_{i^*}.
+\label{eq:selection}
+\end{equation}
+Hybrid FQL uses the mean of the online critics; Conservative Hybrid FQL uses their minimum:
+\begin{equation}
+S_{\rm mean}(s,a)=\tfrac12[Q_1(s,a)+Q_2(s,a)],\qquad
+S_{\rm min}(s,a)=\min\{Q_1(s,a),Q_2(s,a)\}.
+\label{eq:scorers}
+\end{equation}
+The identity
+\begin{equation}
+S_{\rm min}(s,a)=S_{\rm mean}(s,a)-\tfrac12|Q_1(s,a)-Q_2(s,a)|
+\label{eq:disagreement}
+\end{equation}
+shows that min Q penalizes critic disagreement relative to mean Q over the same proposals. It is neither calibrated uncertainty nor a guaranteed lower bound on true value. Correlated errors can remain.
+
+\paragraph{Paired inference intervention.}
+At $K=1$, we call the official FQL sampler directly. At larger $K$, the first latent uses the same sampling key; additional latents extend a common sequence. At a fixed state and random key, smaller candidate sets are prefixes of larger sets. Each scorer's selected maximum is then nondecreasing in $K$. This concerns estimated scores at one state, not whole-policy return or success. Selected actions can lead to different subsequent states.
+
+All variants share the same checkpoint. Min Q changes deployment scoring only, without altering training targets or actor parameters. For $K>1$, proposals and critic values are evaluated in batches. The $K=1$ path bypasses candidate scoring, so its cost is not a linear extrapolation of the batched search path.
+
+\section{Experimental protocol}
+
+\paragraph{Task and checkpoint.}
+We evaluate Cube Single Task 5 from OGBench \citep{ogbench2025}, using environment \texttt{cube-single-play-singletask-task5-v0}. It has 28-dimensional observations, five-dimensional actions, and a 200-step horizon. The data contain 1M training and 100k validation transitions. Official FQL is trained for 1M updates with seed 0, batch size 256, four width-512 hidden layers, learning rate $0.0003$, distillation coefficient $\alpha=300$, discount $0.99$, and 10 teacher-flow integration steps. Target-critic aggregation is mean; Q-normalization is disabled.
+
+\paragraph{Evaluation and pairing.}
+We test $K\in\{1,2,4,8,16,32\}$ under both scorers, with 100 episodes per setting. Reset seeds 0 to 99 and per-step action keys are paired. The two $K=1$ runs have identical outcomes. All analyses use the final checkpoint; evaluation episodes do not represent independent trained policies.
+
+\paragraph{Return definitions.}
+Each unsuccessful step receives reward $-1$. The successful transition receives $0$ and ends the episode; failures end at 200 steps. Let $L$ be episode length and $S\in\{0,1\}$ terminal success. With time indexed from zero,
+\begin{equation}
+R=\sum_{t=0}^{L-1}r_t=S-L,\qquad
+G_\gamma=\sum_{t=0}^{L-1}\gamma^t r_t
+=-\frac{1-\gamma^{L-S}}{1-\gamma},\qquad \gamma=0.99.
+\label{eq:returns}
+\end{equation}
+All 1,200 records satisfy $R=S-L$. The known reward sequence permits exact reconstruction of $G_\gamma$ from $(L,S)$ without additional rollouts. Both returns describe the same episodes. We do not equate $G_\gamma$ with the critic's target value: training uses relabeled rewards, original-actor continuation, and timeout bootstrapping, whereas the metric follows the deployed policy to evaluation termination.
+
+\paragraph{Uncertainty and cost.}
+All three performance metrics use paired contrasts against Original FQL and between scorers at each $K$. We report pointwise 95\% percentile intervals from 10,000 episode-bootstrap resamples (seed 2026), without multiplicity correction or held-out $K$ tuning. On an Apple M5 CPU, we warm 20 calls per $K$ and time the policy call through host action availability, including generation, scoring, selection, and synchronization. Environment steps and JIT warm-up are excluded. $K$ order rotates within episodes; scorers were timed separately.
+
+\section{Results}
+
+Table~\ref{tab:benchmark} reports all settings; Figure~\ref{fig:benchmark} shows paired differences from Original FQL for both return definitions and success.
+
+\begin{table}[t]
+\caption{Cube Task 5, one training seed and 100 paired episodes per setting. $R$ is undiscounted return and $G_\gamma$ is reconstructed discounted episodic return ($\gamma=0.99$). Success is a percentage; latency is mean milliseconds per action. $K=1$ outcomes are identical across scorers, although timing sessions differ.}
+\label{tab:benchmark}
+\centering
+\input{generated/metric_table}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/benchmark_metrics.pdf}
+\caption{Differences from Original FQL with pointwise 95\% paired episode-bootstrap intervals, conditional on the seed 0 checkpoint. Success differences are percentage points. The return panels use the same episodes. Direct min-Q versus mean-Q comparisons are computed separately, rather than inferred from interval overlap.}
+\label{fig:benchmark}
+\end{figure}
+
+\paragraph{Small searches and success.}
+Original FQL has $R=-97.95$ and 85\% success. At $K=2$, mean Q gains \BenchmarkMeanTwoGain{} \BenchmarkMeanTwoGainCI{} in $R$; min Q gains \BenchmarkMinTwoGain{} \BenchmarkMinTwoGainCI{}. Only the latter interval excludes zero, before multiplicity adjustment. Both succeed in 84\% of episodes. Return gains therefore do not establish higher success. $K=2$ has the highest $R$ point estimate for both scorers in this grid, without held-out validation.
+
+\paragraph{Larger searches.}
+At $K=32$, mean-Q success falls to 57\%, a difference of \BenchmarkMeanThirtyTwoSuccess{} \BenchmarkMeanThirtyTwoSuccessCI{} percentage points. Min-Q success falls to 61\%, a difference of \BenchmarkMinThirtyTwoSuccess{} \BenchmarkMinThirtyTwoSuccessCI{}. Their $R$ point estimates also fall below baseline, but both return-difference intervals include zero. Across the grid, all mean-Q $R$ intervals include zero; among min-Q $R$ comparisons, only $K=2$ excludes zero. The clearest large-search cost is reduced success.
+
+\paragraph{Metric-dependent comparisons.}
+Original FQL has $G_\gamma=\DiscountedBaselineReturn{}$. Every tested $K>1$ has a higher discounted-return point estimate. At $K=2$, the gains are \DiscountedMeanTwoGain{} \DiscountedMeanTwoGainCI{} for mean Q and \DiscountedMinTwoGain{} \DiscountedMinTwoGainCI{} for min Q. At $K=32$, the gains are \DiscountedMeanThirtyTwoGain{} \DiscountedMeanThirtyTwoGainCI{} and \DiscountedMinThirtyTwoGain{} \DiscountedMinThirtyTwoGainCI{}; both intervals include zero.
+
+The highest min-Q $G_\gamma$ point estimate occurs at $K=4$, rather than the $K=2$ maximizing $R$. This is a descriptive difference between metrics, not a validated optimal budget. Geometric discounting reduces the contribution of late penalties, so gains from early successful episodes can offset more failures. These averages do not isolate a causal effect on completion speed, since the successful episode sets differ. Success loss alone therefore cannot diagnose critic-error exploitation or a decline in discounted return.
+
+\paragraph{Mean versus minimum.}
+Min Q has higher point estimates than mean Q for both returns at every tested $K>1$. However, all direct same-$K$ intervals for $R$, $G_\gamma$, and success include zero. For example, the direct discounted advantage at $K=4$ is \DiscountedFourMinMean{} \DiscountedFourMinMeanCI{}. These comparisons do not establish a reliable min-Q advantage.
+
+\paragraph{Inference cost.}
+Mean-Q latency rises from \BenchmarkMeanOneLatency{} ms at $K=1$ to \BenchmarkMeanTwoLatency{} ms at $K=2$ and \BenchmarkMeanThirtyTwoLatency{} ms at $K=32$, approximately 4.2 and 5.3 times baseline. Min-Q latency is \BenchmarkMinTwoLatency{} and \BenchmarkMinThirtyTwoLatency{} ms at those search budgets. Means remain below 1 ms on this CPU. Under the measured batching protocol, growth beyond $K=2$ is modest relative to the initial scoring cost.
+
+\FloatBarrier
+\section{Supporting coverage and ranking control}
+
+An earlier three-state scalar bandit uses known true values and a fixed analytic critic with local overestimation $\delta=0.6$. It samples frozen behavior-flow proposals, rather than Hybrid actor actions; we denote their count by $N$. Coverage loss is the gap from a fine-grid optimal-value reference to the best candidate. Ranking loss is the gap from that candidate to the critic-selected action. Their sum is the selected action's shortfall from the reference.
+
+Table~\ref{tab:motivation} illustrates better coverage with worse selection. The control neither tests twin-critic aggregation nor identifies Cube's mechanism.
+
+\begin{table}[t]
+\caption{Supporting scalar-bandit control with local overestimation $\delta=0.6$. Descriptive means use 20 independent seeds and 2,000 candidate groups per state. Proposals come from a behavior flow.}
+\label{tab:motivation}
+\centering
+\input{generated/motivation_table}
+\end{table}
+
+\section{Discussion and conclusion}
+
+Hybrid FQL exposes a deployment tradeoff at a fixed checkpoint. Small searches improve return point estimates without increasing success, whereas larger searches reduce success and increase inference cost. Discounted returns show a different pattern from undiscounted returns and success. The main empirical lesson is to evaluate candidate budgets against explicit objectives. Direct min-Q advantages remain unresolved.
+
+The control supplies a possible error mechanism, not an explanation established on Cube. We did not measure true action values, critic calibration, or trajectory-level ranking errors. Changing selected actions also changes later states. Using the same discount does not remove reward-timing, continuation-policy, or timeout differences. Neither discounted-return gains nor success loss alone validates or refutes the critic.
+
+The main limitation is one task and one training seed. Bootstrap intervals describe evaluation variability conditional on that checkpoint. Candidate-budget choices and scoring comparisons are exploratory, without multiplicity correction or held-out tuning. We also lack a same-checkpoint actor-versus-behavior-flow proposal ablation. This study therefore does not establish an advantage over behavior-flow selection or complete IFQL. Additional training seeds, proposal comparisons, and trajectory-level diagnostics are needed for broader performance and mechanism claims.
+
+Within this scope, the results characterize how an existing reranking operation changes a trained FQL policy. More candidate scores do not ensure higher task success, and the preferred budget can depend on the return definition. Candidate count, scoring rule, performance metrics, and inference cost should be assessed jointly.
+
+\clearpage
+\input{references}
+\end{document}

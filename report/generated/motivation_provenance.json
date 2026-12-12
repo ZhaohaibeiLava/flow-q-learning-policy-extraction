@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-11",
+  "role": "Supporting motivation for Hybrid FQL; not a multi-step mechanism identification.",
+  "condition": {
+    "method": "IFQL",
+    "critic_family": "local",
+    "delta": 0.6,
+    "candidate_counts": [
+      4,
+      32,
+      128
+    ],
+    "proposal_source": "frozen behavior flow"
+  },
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020
+  ],
+  "evaluation_groups_per_state": 2000,
+  "statistical_unit": "Independent seed; source rows average the three states equally.",
+  "selected_seed_rows": 60,
+  "independently_recomputed_interval_rows": 9,
+  "resamples": 10000,
+  "bootstrap_seed": 2026,
+  "interval_type": "Pointwise 95% percentile interval for each mean.",
+  "paired_candidate_count_contrasts_tested": false,
+  "mean_difference_intervals_not_inferred_from_separate_intervals": true,
+  "training_updates": 0,
+  "estimates": {
+    "4": {
+      "true_return": {
+        "mean": 0.7029154474947602,
+        "lower": 0.6995304953457323,
+        "upper": 0.7063964962071119
+      },
+      "coverage": {
+        "mean": 0.19545256675287226,
+        "lower": 0.18929652772844224,
+        "upper": 0.20138733752184002
+      },
+      "ranking": {
+        "mean": 0.10163216493005553,
+        "lower": 0.0982343653370564,
+        "upper": 0.10510106240199879
+      }
+    },
+    "32": {
+      "true_return": {
+        "mean": 0.5276849316005906,
+        "lower": 0.5255653494577792,
+        "upper": 0.5298923664174169
+      },
+      "coverage": {
+        "mean": 0.006728390577352443,
+        "lower": 0.0061863873098953566,
+        "upper": 0.007246823650428552
+      },
+      "ranking": {
+        "mean": 0.46558685697615143,
+        "lower": 0.4631322339324281,
+        "upper": 0.4679695937949171
+      }
+    },
+    "128": {
+      "true_return": {
+        "mean": 0.4999318312294781,
+        "lower": 0.4999274453481163,
+        "upper": 0.4999359848469124
+      },
+      "coverage": {
+        "mean": 0.0004319557800058515,
+        "lower": 0.0003970406059586993,
+        "upper": 0.0004661202350173385
+      },
+      "ranking": {
+        "mean": 0.49963639213293787,
+        "lower": 0.49960393098757916,
+        "upper": 0.49966971207904937
+      }
+    }
+  },
+  "sources": [
+    {
+      "path": "outputs/results/sensitivity/summary/per_seed.csv",
+      "sha256": "7e4fb452f66db2656fa117704425fdc708b0e6cb956cb1963e787601513e5ab0"
+    },
+    {
+      "path": "outputs/results/sensitivity/summary/intervals.csv",
+      "sha256": "6c29825d4d379b9c3bef1647461c0f094c992c3e48df9327d662e9fec0a68904"
+    },
+    {
+      "path": "outputs/results/sensitivity/config.json",
+      "sha256": "7a8d4f38eff89cf186e2a018f4dd3c02e308cf62eca0ddaf4daba8365374eebb"
+    }
+  ],
+  "builder_sha256": "849e198dbe5cf93f2f38dd6775fb7c1b34c55e37f24446c401e9899e6c6b9076",
+  "outputs": {
+    "motivation_table.tex": "83c4bdaad384c5eef53fafad28f6b2a2fc5c37cb63b1ea2f3ea9513d50313630",
+    "motivation_macros.tex": "95837e5527cfcc3155717b4b9aefd0df0805f1811f370c30828adf77c9678c24"
+  }
+}
