@@ -1,0 +1,11 @@
+{"step": 1, "time": "2026-12-10T12:59:56+00:00", "episodic_return": -200.0, "success_rate": 0.0, "episode_length": 200.0}
+{"step": 100000, "time": "2026-12-10T13:37:57+00:00", "episodic_return": -135.24, "success_rate": 0.52, "episode_length": 135.76}
+{"step": 200000, "time": "2026-12-10T14:17:50+00:00", "episodic_return": -91.78, "success_rate": 0.92, "episode_length": 92.7}
+{"step": 300000, "time": "2026-12-10T14:57:52+00:00", "episodic_return": -85.66, "success_rate": 0.92, "episode_length": 86.58}
+{"step": 400000, "time": "2026-12-10T15:37:59+00:00", "episodic_return": -93.42, "success_rate": 0.86, "episode_length": 94.28}
+{"step": 500000, "time": "2026-12-10T16:18:44+00:00", "episodic_return": -118.72, "success_rate": 0.84, "episode_length": 119.56}
+{"step": 600000, "time": "2026-12-10T16:59:05+00:00", "episodic_return": -127.04, "success_rate": 0.7, "episode_length": 127.74}
+{"step": 700000, "time": "2026-12-10T17:41:39+00:00", "episodic_return": -103.8, "success_rate": 0.88, "episode_length": 104.68}
+{"step": 800000, "time": "2026-12-10T18:28:32+00:00", "episodic_return": -98.42, "success_rate": 0.9, "episode_length": 99.32}
+{"step": 900000, "time": "2026-12-10T19:09:54+00:00", "episodic_return": -108.42, "success_rate": 0.94, "episode_length": 109.36}
+{"step": 1000000, "time": "2026-12-10T19:52:25+00:00", "episodic_return": -130.74, "success_rate": 0.64, "episode_length": 131.38}

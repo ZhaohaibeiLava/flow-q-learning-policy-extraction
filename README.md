@@ -1,6 +1,12 @@
 # flow-q-learning-policy-extraction
 Shared experiments on Flow Q-Learning and policy extraction.
 
+## Available training seeds
+
+Training seeds 0, 1, and 2 have completed 1M Original FQL updates and paired mean-Q/min-Q evaluations on Cube Single Task 5. Each scorer and candidate count uses 100 evaluation episodes per checkpoint. See the [three-seed results](EXPERIMENT_RESULTS.md) for per-seed outcomes and intervals.
+
+The current PDF and discounted-return analysis still use seed 0. Incorporating all three training seeds into those report assets is pending. Their seed 0 conclusions should not be read as findings across training seeds.
+
 ## Hybrid FQL final report
 
 The December 11 report studies post-training selection from a frozen FQL actor: how do candidate count and critic aggregation change return, success, and latency, and do conclusions depend on the return definition? One earlier coverage and ranking control supplies supporting context. The report retains the unchanged NeurIPS preprint format, a five-page body limit, and separate references.
@@ -9,11 +15,11 @@ The December 11 report studies post-training selection from a frozen FQL actor: 
 - [LaTeX source](report/main.tex) and [self-contained Overleaf package](output/Stats219_Final_Report_Overleaf.zip)
 - [Build instructions, evidence sources, and interpretation limits](report/README.md)
 
-The benchmark remains a one-task, one-training-seed case study. Small searches improve return point estimates without improving success. Larger searches reduce success, but discounted-return point estimates remain above baseline. All direct same-K min-Q versus mean-Q intervals include zero for both returns and success. Lin et al. (2026) already study RL-trained-actor reranking and candidate-budget tradeoffs; the contribution here is the paired frozen-FQL deployment analysis with explicit metrics. The scalar control does not identify the cause of Cube outcomes.
+The current manuscript remains a one-task, seed 0 case study. Small searches improve return point estimates without improving success. Larger searches reduce success, but discounted-return point estimates remain above baseline. All direct same-K min-Q versus mean-Q intervals include zero for both returns and success. Lin et al. (2026) already study RL-trained-actor reranking and candidate-budget tradeoffs; the contribution here is the paired frozen-FQL deployment analysis with explicit metrics. The scalar control does not identify the cause of Cube outcomes.
 
 ## Stats 219 · Critic robustness and Hybrid FQL
 
-This project first compares how FQL and IFQL respond to critic errors in a controlled single-step setting. It then evaluates Original FQL, Hybrid FQL (mean Q), and Conservative Hybrid FQL (min Q) on OGBench Cube Single Task 5. All multi-step policies share one Original FQL checkpoint. Best-of-K selection is applied only at inference time.
+This project first compares how FQL and IFQL respond to critic errors in a controlled single-step setting. It then evaluates Original FQL, Hybrid FQL (mean Q), and Conservative Hybrid FQL (min Q) on OGBench Cube Single Task 5. Within each training seed, all multi-step variants share its final Original FQL checkpoint. Best-of-K selection is applied only at inference time.
 
 - [Experimental results and evidence](EXPERIMENT_RESULTS.md)
 - [Current scope, artifact audit, and remaining work](PROJECT_STATUS.md)
@@ -24,7 +30,7 @@ This project first compares how FQL and IFQL respond to critic errors in a contr
 
 Start with the [report](report/README.md) and [outline](REPORT_OUTLINE.md) for the current narrative and metric definitions. The [discounted analysis builder](report/build_discounted_assets.py) reconstructs finite-episode discounted return from the same 1,200 records; it runs no training or rollouts. Its [12 metric rows](report/generated/discounted_metrics.csv), [18 additional paired intervals](report/generated/discounted_intervals.csv), and [provenance](report/generated/discounted_provenance.json) support the current table and three-panel figure. Matching the critic's discount does not make this sum an exact critic-value estimate because continuation and timeout conventions differ.
 
-The main benchmark intervals use 100 paired evaluation episodes per setting from the fixed seed 0 checkpoint. The supporting coverage/ranking control uses 20 independent seeds. [Experimental results](EXPERIMENT_RESULTS.md) and [project status](PROJECT_STATUS.md) retain the broader experiment history and remaining work. Older mechanism assets and the former benchmark table and figure remain local historical files outside the current compilation bundle. The preceding delivery is in [the discounted-analysis archive](output/archive/2026-12-11-before-discounted-analysis/). Seed 1 training is pending; Q-normalization is deferred.
+The main benchmark intervals use 100 paired evaluation episodes per setting from the fixed seed 0 checkpoint. The supporting coverage/ranking control uses 20 independent seeds. [Experimental results](EXPERIMENT_RESULTS.md) and [project status](PROJECT_STATUS.md) retain the broader experiment history and remaining work. Older mechanism assets and the former benchmark table and figure remain local historical files outside the current compilation bundle. The preceding delivery is in [the discounted-analysis archive](output/archive/2026-12-11-before-discounted-analysis/). Training and paired evaluation are complete for seeds 0, 1, and 2. The combined report analysis is pending; Q-normalization remains deferred.
 
 The report is rebuilt from existing statistics and figures. Run `build_benchmark_assets.py` before `build_discounted_assets.py`; full build and validation commands are in [report/README.md](report/README.md). Retraining or reevaluating policies requires the dependencies, data, and checkpoints described below. Fetch the official FQL source separately and retain its [MIT license](https://github.com/seohongpark/fql/blob/e8cd16eb490332924dfa2492097219f181765933/LICENSE).
 
@@ -95,4 +101,4 @@ The following command starts a **full training reproduction**. Run it when a new
 conda run -n stats-219 python -m scripts.train_original_fql --upstream outputs/upstream/fql --run-id fql_cube_task5_seed0_reproduction
 ```
 
-See [experimental results](EXPERIMENT_RESULTS.md) for the exact paths and commands for the existing 1M-update weights, mean/min-Q evaluations, paired analyses, and figures. The official checkout, large files, and many generated artifacts are excluded by the Git ignore rules. Preserve them separately or regenerate them when moving to a new workspace. Training seed 1 requires explicit training-seed support in the entry point first; see [project status](PROJECT_STATUS.md).
+See [experimental results](EXPERIMENT_RESULTS.md) for the exact paths and commands for the existing 1M-update weights, mean/min-Q evaluations, paired analyses, and figures. The official checkout, large files, and many generated artifacts are excluded by the Git ignore rules. Preserve them separately or regenerate them when moving to a new workspace. To reproduce seed 1 or 2, pass `--seed 1` or `--seed 2` with a distinct run ID. Use `--match-config` to require a reference configuration to match except for the training seed. Resuming a run requires its original run ID and seed; see [project status](PROJECT_STATUS.md).

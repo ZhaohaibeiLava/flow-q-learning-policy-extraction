@@ -202,6 +202,14 @@ conda run -n stats-219 python -m scripts.train_original_fql --upstream outputs/u
 - 在临时隔离的 JAX 0.12.1 环境中，用小型测试 agent 检查实际 Hybrid 代码，120 次动作选择、候选前缀、裁剪、两种评分和非法输入检查通过。
 - 未发现阻止合并的问题。原实验代码和结果未改动；完整范围、命令和未重跑训练的边界见 [审查记录](branch_review_2026-12-10.md)。
 
+## 2026-12-10 · Seeds 1 与 2 正式训练完成
+
+两次训练均完成 100 万步。核对三个正式运行的配置仅 seed 不同，各自的 11 个定期评估点完整，最终 checkpoint 均已落盘。Seeds 1、2 的配置、日志、完成状态和复现入口纳入团队交接；权重保留在本地。正式 Hybrid 配对对照仍仅完成 Seed 0。
+
+## 2026-12-10 · Seeds 1 与 2 正式 Hybrid 策略对照
+
+复用两个最终 1M checkpoint，各运行 mean Q 与 min Q 的六个 K，评估种子 0–99，共新增 2,400 条逐 episode 记录。两种评分在各 checkpoint 下的 100 条 K=1 回报和成功标记一致。独立核对 checkpoint 哈希、逐 episode 汇总，并用固定 bootstrap 随机种子复算两套对照区间。逐种子汇总、正式图与可复跑命令见 [实验结果](../EXPERIMENT_RESULTS.md)。
+
 ## 2026-12-10 English README
 
 - Rewrote all README prose, headings, navigation labels, and table descriptions in English. Preserved the experimental scope, shell commands, dependency versions, file paths, and outbound link destinations. Updated inbound README section links to match the English headings.
@@ -244,3 +252,10 @@ conda run -n stats-219 python -m scripts.train_original_fql --upstream outputs/u
 - Prepared the current analysis builder, 12 discounted means, 18 paired intervals, figures, provenance and independent checks for the shared repository, together with the corresponding LaTeX, PDF, Overleaf package, and project documentation.
 - Verified that all raw inputs required by the active builders are already tracked. Added explicit final-export exceptions and excluded local LaTeX intermediates, duplicate PDFs, and obsolete report assets from publication. Removed a stale temporary build path from the published validation metadata and refreshed the package hashes.
 - The existing 1,200 episode records and original model-training code are unchanged. This publication introduces no training or environment rollout.
+
+## 2026-12-11 Merge completed seed 1 and 2 experiments
+
+- Integrated the two later commits on `codex/stats219-final-report`, including explicit training-seed support, the completed training records, and paired mean-Q/min-Q results for seeds 1 and 2.
+- Independently checked 2,400 new episode rows, 24 summaries, and 96 interval rows. Configuration, checkpoint-manifest identity, pairing, and isolated seed/resume/monitor checks passed. Full checks and limits are recorded in [the merge review](seed_merge_review_2026-12-11.md).
+- Resolved five documentation and ignore-rule conflicts while preserving the English README and both sides' progress records. Updated seed availability and reproduction instructions.
+- Preserved the current seed 0 report and discounted assets byte for byte. Joint analysis and report integration of all three training seeds remain pending. No new training or policy evaluation was started for this merge.

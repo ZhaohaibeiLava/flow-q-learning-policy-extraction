@@ -1,5 +1,7 @@
 # Hybrid FQL final report outline
 
+Scope update (2026-12-11): training seeds 0, 1, and 2 and their paired evaluations are now available in main. This outline describes the current seed 0 manuscript. Joint analysis and report integration of the additional seeds remain pending.
+
 Title: **Hybrid Flow Q-Learning: Inference-Time Selection from a Trained Actor**
 
 The manuscript follows Lezhi's frozen-checkpoint Hybrid FQL experiments and makes metric-dependent conclusions explicit. One earlier coverage and ranking control supplies supporting context.
@@ -62,7 +64,7 @@ Answer the main question conditionally: small searches improve return point esti
 
 State the principal limits: one task, one training seed, unadjusted exploratory comparisons, no held-out K selection, continuation-policy and timeout differences from the critic target, and no trajectory-level true-value or critic-calibration diagnostics. No same-checkpoint actor-versus-behavior-flow ablation establishes an advantage over behavior proposals or complete IFQL.
 
-Future seeds, tasks, and mechanism diagnostics are proposed work, not completed experiments.
+Training seeds 0, 1, and 2 are complete and available for the next report revision. Their joint analysis has not yet been incorporated into the current manuscript. Additional tasks and mechanism diagnostics remain proposed work.
 
 ## Artifacts and sources
 

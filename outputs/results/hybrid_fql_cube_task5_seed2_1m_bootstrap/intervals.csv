@@ -1,0 +1,13 @@
+k,baseline_k,metric,n_pairs,mean,lower,upper
+1,1,episodic_return,100,0.0,0.0,0.0
+1,1,success,100,0.0,0.0,0.0
+2,1,episodic_return,100,48.11,35.38975,60.9
+2,1,success,100,0.31,0.2,0.42
+4,1,episodic_return,100,50.6,35.169250000000005,66.04025
+4,1,success,100,0.22,0.1,0.34
+8,1,episodic_return,100,46.43,29.93925,62.66024999999999
+8,1,success,100,0.15,0.03,0.27
+16,1,episodic_return,100,36.85,18.69925,54.7
+16,1,success,100,0.06,-0.07,0.18
+32,1,episodic_return,100,28.39,11.84975,44.2405
+32,1,success,100,0.0,-0.12,0.11

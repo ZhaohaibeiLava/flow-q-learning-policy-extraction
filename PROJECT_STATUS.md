@@ -1,5 +1,9 @@
 # 项目状态与本地审计
 
+## 2026-12-11 three-seed merge
+
+The repository now includes completed Original FQL training and paired Hybrid evaluations for seeds 0, 1, and 2. Each seed has a distinct final checkpoint and 100 paired episodes per scorer and candidate count. The current LaTeX, PDF, and discounted analysis retain their seed 0 scope; joint analysis and a three-seed report revision are pending.
+
 ## 2026-12-11 report update
 
 The final report studies metric-dependent post-training selection from Lezhi's frozen FQL checkpoint. It separates undiscounted return, reconstructed discounted episodic return, success, and latency. Small-search return point gains do not establish success gains; larger-K success losses do not automatically establish discounted-return losses. All direct same-K mean-Q versus min-Q performance intervals include zero. Lin et al. (2026) already study RL-trained-actor reranking and candidate-budget tradeoffs, so Q-trained proposals are not a novelty basis. The report retains the unmodified NeurIPS preprint style, a five-page body limit, and separate references.
@@ -9,9 +13,9 @@ The new analysis reconstructs finite-episode discounted return from the existing
 ## 当前研究范围
 
 - Part A 保留 FQL vs. IFQL 受控 critic robustness 比较、覆盖与排序损失分解、α 与 N 敏感性。
-- Part B 的核心贡献是 **Hybrid FQL** 与 **Conservative Hybrid FQL**。两者使用官方 Original FQL 的同一个一步 actor 生成候选，分别用双 critic 的 mean Q 和 min Q 选优。改变 K 只影响推理。
+- Part B 的核心贡献是 **Hybrid FQL** 与 **Conservative Hybrid FQL**。两者在每个训练种子内使用同一个 Original FQL 一步 actor 生成候选，分别用双 critic 的 mean Q 和 min Q 选优。改变 K 只影响推理。
 - 多步实验仅使用 `cube-single-play-singletask-task5-v0`。Q-Normalization 暂缓，官方开关关闭。不开展多步 critic perturbation 实验。Scene 和 AntMaze 留作候选筛选背景。
-- Seed 0 已完成 1M 训练、两种策略各六组 100 episodes、配对 bootstrap 和延迟测量。Seed 1 尚待训练。当前 trainer 硬编码 `SEED=0`，启动 Seed 1 前需显式支持 `--seed`，维持恢复清单校验并用新 run ID。换 run ID 本身仍运行 Seed 0。
+- Seeds 0、1、2 均已完成 1M Original FQL 训练及 mean-Q/min-Q 正式配对评估。每个 checkpoint 内，各评分方式的六个 K 分别使用 100 个 episodes。训练入口支持 `--seed`，恢复时校验种子，使用 `--match-config`可检查除种子之外的配置一致性。
 
 ## 证据与剩余工作
 
@@ -21,7 +25,7 @@ The new analysis reconstructs finite-episode discounted return from the existing
 | 已验证 · 实现 | K=1 直接调用官方策略，两次正式评估的 100 个 K=1 回报与成功标记一致。所有对照复用最终 checkpoint。 |
 | 初步证据 · Seed 0 | Mean-Q K=2 提高回报点估计，区间含零。Min-Q K=2 相对 Original 的逐点回报区间高于零。较大 K 降低成功率；min Q 相比同 K mean Q 的点估计回升，但直接对照区间含零。 |
 | 已完成 · Report | Hybrid FQL 主线报告已重写。区分受控实验独立种子与固定多步 checkpoint 的评估 episode，不把 episode-bootstrap 当作训练种子间的不确定性。 |
-| 待验证 · P0 | 获授权后训练 Seed 1，用相同配置和评估协议检查关键对照的方向是否重复。Seed 1 策略评估沿用固定 checkpoint，不将两次训练的 episodes 合并为独立训练种子。 |
+| 已完成 · 三个训练种子 | Seeds 0、1、2 的训练与配对评估均已上传。逐种子结果见 [实验结果](EXPERIMENT_RESULTS.md)。跨种子统计与报告整合待完成，不将所有 episodes 当作独立训练种子。 |
 | 已移出范围 | Q-Normalization、多任务扩展、真实环境 critic perturbation。本实验工作区未执行 learned critic 扩展；报告引用的拟合 critic 对照来自单独的前期受控研究仓库。 |
 
 ## 项目审计与归档

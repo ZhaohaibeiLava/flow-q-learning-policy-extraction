@@ -140,6 +140,18 @@ Q-normalization 已从当前正式实验范围移出。官方配置 `normalize_q
 
 [训练配置](outputs/results/fql_cube_task5_seed0_1m/config.json) · [训练指标](outputs/results/fql_cube_task5_seed0_1m/progress.jsonl) · [评估日志](outputs/results/fql_cube_task5_seed0_1m/evaluation.jsonl) · [启动与运行时刻](outputs/results/fql_cube_task5_seed0_1m/launches.jsonl) · [完成状态](outputs/results/fql_cube_task5_seed0_1m/status.json) · 本地最终 checkpoint `outputs/checkpoints/fql_cube_task5_seed0_1m/params_1000000.pkl`。启动和恢复见 [README](README.md#reproduce-the-multi-step-experiments)。
 
+### Original FQL · Seed 1 和 Seed 2 正式训练
+
+两次训练都从各自的随机初始化开始。三份运行清单仅 `seed` 不同。Seed 1 于 2026-12-10 04:54 完成，监控确认其最终 checkpoint 后于 04:59 启动 Seed 2，Seed 2 于 11:52 完成（洛杉矶时间）。两次新训练均保存了最终 1M checkpoint，权重保留在本地。
+
+| Seed | 1M 回报 | 1M 成功率 | 最后三次平均回报 | 最后三次平均成功率 | 运行记录 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 0 | -91.60 | 88% | -98.85 | 87.3% | [配置](outputs/results/fql_cube_task5_seed0_1m/config.json) · [评估日志](outputs/results/fql_cube_task5_seed0_1m/evaluation.jsonl) · [完成状态](outputs/results/fql_cube_task5_seed0_1m/status.json) |
+| 1 | -84.24 | 94% | -102.01 | 86.0% | [配置](outputs/results/fql_cube_task5_seed1_1m/config.json) · [评估日志](outputs/results/fql_cube_task5_seed1_1m/evaluation.jsonl) · [完成状态](outputs/results/fql_cube_task5_seed1_1m/status.json) |
+| 2 | -130.74 | 64% | -112.53 | 82.7% | [配置](outputs/results/fql_cube_task5_seed2_1m/config.json) · [评估日志](outputs/results/fql_cube_task5_seed2_1m/evaluation.jsonl) · [完成状态](outputs/results/fql_cube_task5_seed2_1m/status.json) |
+
+每个定期评估点使用 50 个 episodes。最后三次为 800k、900k、1M。表中结果描述 Original FQL 的定期训练评估。三套正式 Hybrid 策略对照见本页末尾的跨训练种子汇总。发布版启动记录使用通用 Python 命令和相对路径。
+
 ### Hybrid FQL 推理实现与功能测试
 
 对每个状态，使用同一个训练好的 one-step actor 批量生成 K 个动作，裁剪到官方动作范围，然后用训练好的两个在线 critic 为候选动作打分。对每个候选取两路 Q 值的均值，执行均值最大的动作。支持 K=1、2、4、8、16、32。K=1 直接调用官方 `sample_actions`。K>1 的第一个 latent 使用同一官方随机键，其余使用派生键，使候选 noise 序列可按 K 取前缀。Conservative 评分使用同一批候选，见本页后续正式对照。 [策略实现](src/hybrid_fql.py)
@@ -264,4 +276,56 @@ JAX_PLATFORMS=cpu conda run --no-capture-output -n stats-219 \
   --k 1 2 4 8 16 32 --episodes 100 --seed 0 --check-policy
 MPLCONFIGDIR=/tmp/stats219-mpl conda run -n stats-219 \
   python -m scripts.compare_hybrid_fql hybrid_fql_cube_task5_seed0_1m conservative_hybrid_fql_reproduction
+```
+
+### Part B · 三个独立训练种子的正式配对评估
+
+Seeds 0、1、2 各自使用 1M checkpoint。每个 checkpoint 下，两种评分各评估 K=1、2、4、8、16、32，每组 100 个配对 episodes，环境种子为 0–99。每个训练种子内，mean Q 和 min Q 的 100 条 K=1 回报及成功标记完全一致。三套区间分别对各自固定 checkpoint 的评估 episodes 重采样 10,000 次，各区间为逐点 95%。
+
+| 训练 seed | Original K=1 | Mean Q K=2 | Min Q K=2 | Mean Q K=32 | Min Q K=32 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0 | -97.95 / 85% | -87.68 / 84% | -84.70 / 84% | -111.21 / 57% | -104.11 / 61% |
+| 1 | -94.66 / 84% | -99.52 / 74% | -100.96 / 79% | -136.75 / 40% | -136.74 / 40% |
+| 2 | -145.31 / 53% | -97.20 / 84% | -107.29 / 76% | -116.92 / 53% | -109.31 / 59% |
+
+表中单元格为平均回报 / 成功率。下表给出 K=2 的回报差和 K=32 的成功率差。
+
+| 训练 seed | K | 指标 | Mean Q − Original | Min Q − Original | Min Q − Mean Q |
+| --- | ---: | --- | ---: | ---: | ---: |
+| 0 | 2 | 回报 | +10.27 [−0.86, +21.21] | +13.25 [+2.19, +23.80] | +2.98 [−4.48, +10.45] |
+| 0 | 32 | 成功率（百分点） | −28.00 [−38.00, −18.00] | −24.00 [−35.00, −13.00] | +4.00 [−2.00, +11.00] |
+| 1 | 2 | 回报 | −4.86 [−15.60, +5.30] | −6.30 [−17.05, +3.93] | −1.44 [−7.04, +3.42] |
+| 1 | 32 | 成功率（百分点） | −44.00 [−54.00, −34.00] | −44.00 [−54.00, −34.00] | +0.00 [−6.00, +6.00] |
+| 2 | 2 | 回报 | +48.11 [+35.39, +60.90] | +38.02 [+23.89, +51.96] | −10.09 [−16.78, −3.79] |
+| 2 | 32 | 成功率（百分点） | +0.00 [−12.00, +11.00] | +6.00 [−6.00, +18.00] | +6.00 [+0.00, +12.00] |
+
+- **小 K 的回报收益随训练种子变化。** K=2 两种评分在 Seed 0 和 Seed 2 的回报差点估计为正，在 Seed 1 为负且区间均含零。Seed 2 的两种 K=2 相对 Original 的回报区间均高于零。
+- **K=32 的成功率在三个种子中都低于各自同评分的 K=2。** 这是逐种子点估计的比较。相对 Original，K=32 在 Seed 0、1 的成功率区间均低于零，Seed 2 的两个区间均包含零。
+- **Min Q 的收益取决于 K 与训练种子。** K=32 的 min Q 相对 mean Q 回报点估计在三个 seed 中均为正，直接回报区间均含零。Seed 2 在 K=2 的方向相反，Min Q 比 Mean Q 少 10.09 回报点，区间为 [−16.78, −3.79]。各区间只反映对应固定 checkpoint 的 episode 变异，未做多重比较校正。
+
+
+- Seed 0 · [mean Q episodes](outputs/results/hybrid_fql_cube_task5_seed0_1m/per_episode.csv) · [min Q episodes](outputs/results/conservative_hybrid_fql_cube_task5_seed0_1m/per_episode.csv) · [全 K 指标](outputs/results/conservative_hybrid_fql_cube_task5_seed0_1m_comparison/metrics.csv) · [配对区间](outputs/results/conservative_hybrid_fql_cube_task5_seed0_1m_comparison/intervals.csv) · [性能图](outputs/figures/conservative_hybrid_fql_cube_task5_seed0_1m_comparison/policy_comparison.pdf) · [配对差异图](outputs/figures/conservative_hybrid_fql_cube_task5_seed0_1m_comparison/paired_differences.pdf)
+- Seed 1 · [mean Q episodes](outputs/results/hybrid_fql_cube_task5_seed1_1m/per_episode.csv) · [min Q episodes](outputs/results/conservative_hybrid_fql_cube_task5_seed1_1m/per_episode.csv) · [全 K 指标](outputs/results/conservative_hybrid_fql_cube_task5_seed1_1m_comparison/metrics.csv) · [配对区间](outputs/results/conservative_hybrid_fql_cube_task5_seed1_1m_comparison/intervals.csv) · [性能图](outputs/figures/conservative_hybrid_fql_cube_task5_seed1_1m_comparison/policy_comparison.pdf) · [配对差异图](outputs/figures/conservative_hybrid_fql_cube_task5_seed1_1m_comparison/paired_differences.pdf)
+- Seed 2 · [mean Q episodes](outputs/results/hybrid_fql_cube_task5_seed2_1m/per_episode.csv) · [min Q episodes](outputs/results/conservative_hybrid_fql_cube_task5_seed2_1m/per_episode.csv) · [全 K 指标](outputs/results/conservative_hybrid_fql_cube_task5_seed2_1m_comparison/metrics.csv) · [配对区间](outputs/results/conservative_hybrid_fql_cube_task5_seed2_1m_comparison/intervals.csv) · [性能图](outputs/figures/conservative_hybrid_fql_cube_task5_seed2_1m_comparison/policy_comparison.pdf) · [配对差异图](outputs/figures/conservative_hybrid_fql_cube_task5_seed2_1m_comparison/paired_differences.pdf)
+
+从项目根目录复跑 Seeds 1、2 的评估。以下命令用独立后缀保留原输出。已有 checkpoint 时只运行评估和分析。
+
+```sh
+export JAX_PLATFORMS=cpu MPLCONFIGDIR=/tmp/stats219-mpl
+for seed in 1 2; do
+  tag="cube_task5_seed${seed}_1m"
+  mean="hybrid_fql_${tag}_reproduction"
+  min="conservative_hybrid_fql_${tag}_reproduction"
+  for reduction in mean min; do
+    if [ "$reduction" = mean ]; then run="$mean"; else run="$min"; fi
+    conda run --no-capture-output -n stats-219 python -m scripts.evaluate_hybrid_fql \
+      --upstream outputs/upstream/fql --config "outputs/results/fql_${tag}/config.json" \
+      --checkpoint "outputs/checkpoints/fql_${tag}/params_1000000.pkl" \
+      --run-id "$run" --reduction "$reduction" --k 1 2 4 8 16 32 \
+      --episodes 100 --seed 0 --check-policy
+    conda run -n stats-219 python -m scripts.plot_hybrid_fql "$run"
+  done
+  conda run -n stats-219 python -m scripts.bootstrap_hybrid_fql "$mean"
+  conda run -n stats-219 python -m scripts.compare_hybrid_fql "$mean" "$min"
+done
 ```
